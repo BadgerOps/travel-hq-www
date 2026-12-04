@@ -1,20 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="aurora-field">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel HQ — Multi-Tenant &amp; Trip Tools Interactive Mockup</title>
+  <title>Travel HQ — Interactive Multi-Household Simulator (thetravelhq.app)</title>
+  <meta name="theme-color" content="#edf4f5" />
   <style>
-    /* ── Nocturne Design System Tokens (from src/client/styles.css) ───────── */
-    :root {
+    /* ── Aurora Field Design System Tokens (matching running Travel HQ app) ── */
+    :root,
+    :root[data-theme="aurora-field"] {
+      color-scheme: light;
+      --color-bg: #edf4f5;
+      --color-surface: #f8fcfc;
+      --color-surface-2: #dfecea;
+      --color-text: #0b1e16;
+      --color-accent: #1b5e3c;
+      --color-accent-2: #2a668a;
+      --color-divider: rgba(11, 30, 22, 0.13);
+
+      --color-neutral-100: #0b1e16;
+      --color-neutral-200: #1b382c;
+      --color-neutral-300: #2b4a3e;
+      --color-neutral-400: #456558;
+      --color-neutral-500: #5c7c6f;
+      --color-neutral-600: #7c9b8f;
+      --color-neutral-700: #abc2b9;
+      --color-neutral-800: #d0e1dc;
+      --color-neutral-900: #e5f0ee;
+
+      --color-accent-100: #0c3521;
+      --color-accent-200: #164f33;
+      --color-accent-300: #1b5e3c;
+      --color-accent-400: #2a7852;
+      --color-accent-500: #477e48;
+      --color-accent-600: #6ca07a;
+      --color-accent-700: #9ac69d;
+      --color-accent-800: #cde4d5;
+      --color-accent-900: #e4f2e9;
+
+      --color-warn: #8f5c14;
+      --color-warn-bg: rgba(180, 118, 28, 0.12);
+      --color-danger: #b53434;
+      --color-danger-bg: rgba(181, 52, 52, 0.10);
+      --color-ok: #1b6e42;
+      --color-ok-bg: rgba(27, 110, 66, 0.11);
+      --color-shared: #235d9f;
+      --color-shared-bg: rgba(35, 93, 159, 0.11);
+
+      --btn-primary-bg: #1b5e3c;
+      --btn-primary-hover: #144a2f;
+      --btn-primary-text: #f5fbf7;
+      --hero-bg: linear-gradient(155deg, rgba(137, 173, 219, 0.56) 0%, rgba(154, 198, 157, 0.44) 54%, rgba(237, 244, 245, 0.96) 100%);
+      --hero-border: rgba(27, 94, 60, 0.22);
+      --packet-bg: #ffffff;
+      --toast-bg: #0e251a;
+      --toast-text: #edf8f2;
+
+      --font-heading: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 20px;
+      --space-8: 28px;
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      --shadow-sm: 0 1px 2px rgba(11, 30, 22, 0.05);
+      --shadow-md: 0 0 0 1px rgba(11, 30, 22, 0.12), 0 8px 24px rgba(11, 30, 22, 0.12);
+      --shadow-lg: 0 0 0 1px rgba(11, 30, 22, 0.14), 0 20px 48px rgba(11, 30, 22, 0.18);
+    }
+
+    :root[data-theme="kelp-forest"] {
+      color-scheme: dark;
+      --color-bg: #0c1718;
+      --color-surface: #132325;
+      --color-surface-2: #1a2f32;
+      --color-text: #e6f2ef;
+      --color-accent: #7ec2a4;
+      --color-accent-2: #6ca8b8;
+      --color-divider: rgba(230, 242, 239, 0.14);
+      --color-neutral-100: #eef7f5;
+      --color-neutral-200: #d5e7e3;
+      --color-neutral-300: #b7d2cc;
+      --color-neutral-400: #93b3ac;
+      --color-neutral-500: #72928b;
+      --color-neutral-600: #53706a;
+      --color-neutral-700: #37504b;
+      --color-neutral-800: #223738;
+      --color-neutral-900: #162628;
+      --color-accent-100: #eefaf4;
+      --color-accent-200: #cbeedb;
+      --color-accent-300: #9edbbc;
+      --color-accent-400: #7ec2a4;
+      --color-accent-500: #5ea084;
+      --color-accent-600: #457d66;
+      --color-accent-700: #305b4a;
+      --color-accent-800: #203f34;
+      --color-accent-900: #152b24;
+      --color-warn: #e0b978;
+      --color-warn-bg: rgba(224, 185, 120, 0.14);
+      --color-danger: #eb8f8f;
+      --color-danger-bg: rgba(235, 143, 143, 0.14);
+      --color-ok: #7ed4a4;
+      --color-ok-bg: rgba(126, 212, 164, 0.14);
+      --color-shared: #8bc2f0;
+      --color-shared-bg: rgba(139, 194, 240, 0.15);
+      --btn-primary-bg: #265947;
+      --btn-primary-hover: #306e58;
+      --btn-primary-text: #eefaf4;
+      --hero-bg: linear-gradient(150deg, rgba(61, 130, 122, 0.36) 0%, rgba(23, 52, 54, 0.72) 58%, #0c1718 100%);
+      --hero-border: rgba(126, 194, 164, 0.28);
+      --packet-bg: #112022;
+      --toast-bg: #1d3a35;
+      --toast-text: #eefaf4;
+      --shadow-md: 0 0 0 1px #37504b, 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 0 0 1px #53706a, 0 20px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    :root[data-theme="fuji-morning"] {
+      color-scheme: light;
+      --color-bg: #f6f2ef;
+      --color-surface: #fdfbfa;
+      --color-surface-2: #ece5e1;
+      --color-text: #221c21;
+      --color-accent: #534c75;
+      --color-accent-2: #a4574e;
+      --color-divider: rgba(34, 28, 33, 0.12);
+      --color-neutral-100: #221c21;
+      --color-neutral-200: #393138;
+      --color-neutral-300: #514750;
+      --color-neutral-400: #6e636d;
+      --color-neutral-500: #877b86;
+      --color-neutral-600: #a59aa4;
+      --color-neutral-700: #c7bec6;
+      --color-neutral-800: #dfd8dc;
+      --color-neutral-900: #eee8eb;
+      --color-accent-100: #2a2442;
+      --color-accent-200: #3f3860;
+      --color-accent-300: #534c75;
+      --color-accent-400: #6c6492;
+      --color-accent-500: #867ea9;
+      --color-accent-600: #a39cc0;
+      --color-accent-700: #c2bdd6;
+      --color-accent-800: #dedbe9;
+      --color-accent-900: #efedf5;
+      --color-warn: #945d18;
+      --color-warn-bg: rgba(180, 118, 28, 0.12);
+      --color-danger: #b53a3a;
+      --color-danger-bg: rgba(181, 58, 58, 0.10);
+      --color-ok: #256c47;
+      --color-ok-bg: rgba(37, 108, 71, 0.11);
+      --color-shared: #3a5d99;
+      --color-shared-bg: rgba(58, 93, 153, 0.11);
+      --btn-primary-bg: #534c75;
+      --btn-primary-hover: #3f3860;
+      --btn-primary-text: #fdfbfa;
+      --hero-bg: linear-gradient(155deg, rgba(235, 198, 186, 0.52) 0%, rgba(185, 179, 211, 0.42) 55%, rgba(246, 242, 239, 0.96) 100%);
+      --hero-border: rgba(83, 76, 117, 0.22);
+      --packet-bg: #ffffff;
+      --toast-bg: #2a2442;
+      --toast-text: #fdfbfa;
+    }
+
+    :root[data-theme="nocturne"] {
+      color-scheme: dark;
       --color-bg: #161826;
       --color-surface: #232532;
       --color-surface-2: #2a2d3d;
       --color-text: #e9e9ed;
       --color-accent: #9184d9;
       --color-accent-2: #a7a1db;
-      --color-divider: color-mix(in srgb, #e9e9ed 16%, transparent);
-
+      --color-divider: rgba(233, 233, 237, 0.15);
       --color-neutral-100: #f3f5fe;
       --color-neutral-200: #e4e7f5;
       --color-neutral-300: #cfd3e5;
@@ -24,7 +188,6 @@
       --color-neutral-700: #595d6c;
       --color-neutral-800: #3f424d;
       --color-neutral-900: #292b31;
-
       --color-accent-100: #f5f4ff;
       --color-accent-200: #e7e5fe;
       --color-accent-300: #d2cefd;
@@ -34,34 +197,24 @@
       --color-accent-700: #5d5294;
       --color-accent-800: #423a6a;
       --color-accent-900: #2b2741;
-
       --color-warn: #d9b98a;
-      --color-warn-bg: rgba(217, 185, 138, 0.11);
+      --color-warn-bg: rgba(217, 185, 138, 0.12);
       --color-danger: #e58a8a;
       --color-danger-bg: rgba(229, 138, 138, 0.12);
       --color-ok: #88cfa6;
       --color-ok-bg: rgba(136, 207, 166, 0.12);
       --color-shared: #8eb8ff;
-      --color-shared-bg: rgba(142, 184, 255, 0.13);
-
-      --font-heading: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-      --space-1: 3px;
-      --space-2: 6px;
-      --space-3: 9px;
-      --space-4: 12px;
-      --space-6: 18px;
-      --space-8: 24px;
-
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 14px;
-
-      --shadow-sm: 0 0 0 1px #3f424d;
-      --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
-      --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,0.65);
+      --color-shared-bg: rgba(142, 184, 255, 0.14);
+      --btn-primary-bg: #5d5294;
+      --btn-primary-hover: #6e62ac;
+      --btn-primary-text: #f5f4ff;
+      --hero-bg: linear-gradient(135deg, #262a60 0%, #1a1c33 58%, #161826 100%);
+      --hero-border: #423a6a;
+      --packet-bg: #1b1e2e;
+      --toast-bg: #2b2741;
+      --toast-text: #f5f4ff;
+      --shadow-md: 0 0 0 1px #595d6c, 0 8px 24px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0, 0, 0, 0.65);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -77,205 +230,255 @@
     h1, h2, h3, h4, h5, h6 {
       font-family: var(--font-heading);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.2;
       letter-spacing: -0.015em;
-      margin: 0 0 6px;
+      margin: 0 0 8px;
     }
-    h3 { font-size: 24px; }
-    h4 { font-size: 18px; }
-    h5 { font-size: 15px; }
-    h6 { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-neutral-500); }
-    p { margin: 0 0 10px; }
+    h3 { font-size: 24px; font-weight: 600; }
+    h4 { font-size: 18px; font-weight: 600; }
+    h5 { font-size: 15px; font-weight: 600; }
+    h6 { font-size: 12px; font-weight: 500; letter-spacing: 0.01em; color: var(--color-neutral-400); }
+    p { margin: 0 0 12px; }
     a { color: var(--color-accent); text-underline-offset: 3px; }
     code {
       font-family: var(--font-mono);
       font-size: 12px;
-      background: rgba(255,255,255,0.06);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-divider);
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
+      color: var(--color-accent-100);
     }
-    .text-muted { color: color-mix(in srgb, var(--color-text) 56%, transparent); }
+    .text-muted { color: var(--color-neutral-400); }
     .warning { color: var(--color-warn); }
     .danger { color: var(--color-danger); }
     .ok { color: var(--color-ok); }
+    .num { font-variant-numeric: tabular-nums; }
     .hr {
-      height: 1px; border: 0; margin: 18px 0;
-      background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent);
+      height: 1px; border: 0; margin: 20px 0;
+      background: var(--color-divider);
+    }
+    .inset-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-divider);
+    }
+    .inset-accent {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+      border: 1px solid color-mix(in srgb, var(--color-accent) 26%, transparent);
     }
 
-    /* ── Prototype Simulator Top Strip ────────────────────────────────────── */
+    /* ── Prototype Simulator Top Strip (Quiet Light Chrome) ───────────────── */
     .sim-bar {
       position: sticky;
       top: 0;
       z-index: 80;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      padding: 8px 20px;
-      background: linear-gradient(90deg, #1f1b38 0%, #1c2238 100%);
-      border-bottom: 1px solid var(--color-accent-700);
-      font-size: 12.5px;
+      padding: 8px 24px;
+      background: var(--color-surface-2);
+      border-bottom: 1px solid var(--color-divider);
+      font-size: 13px;
     }
+    .sim-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--color-neutral-300);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .sim-back:hover { background: var(--color-surface); color: var(--color-text); }
     .sim-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-weight: 600;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-accent-200);
+      font-size: 12px;
+      color: var(--color-accent-100);
       background: var(--color-accent-800);
-      padding: 3px 9px;
-      border-radius: 999px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
     }
     .sim-select {
       background: var(--color-surface);
       color: var(--color-text);
-      border: 1px solid var(--color-accent-600);
-      border-radius: 6px;
-      padding: 4px 10px;
+      border: 1px solid var(--color-divider);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
       font: inherit;
       font-size: 12.5px;
       cursor: pointer;
     }
+    .sim-select:focus { outline: none; border-color: var(--color-accent); }
     .sim-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(255,255,255,0.06);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface);
+      border: 1px solid var(--color-divider);
       color: var(--color-neutral-300);
       font-size: 11.5px;
       font-family: var(--font-mono);
     }
     .sim-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* ── App Top Nav ──────────────────────────────────────────────────────── */
+    /* ── App Top Nav (Matching Running Shell.tsx) ─────────────────────────── */
     .top-nav {
       display: flex;
       align-items: center;
-      gap: clamp(14px, 2.2vw, 26px);
-      padding: 13px 28px;
+      gap: clamp(16px, 2.2vw, 28px);
+      padding: 12px 28px;
       border-bottom: 1px solid var(--color-divider);
       flex-wrap: wrap;
-      background: var(--color-bg);
+      background: var(--color-surface);
     }
     .nav-brand {
-      display: flex; align-items: center; gap: 8px; margin-right: auto;
-      font-size: 16px; font-weight: 600; color: var(--color-text); text-decoration: none; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; margin-right: auto;
+      font-size: 15px; font-weight: 600; color: var(--color-text); text-decoration: none; cursor: pointer;
+    }
+    .nav-brand-mark {
+      width: 26px; height: 26px; border-radius: var(--radius-sm);
+      display: grid; place-items: center;
+      background: var(--btn-primary-bg); color: var(--btn-primary-text);
     }
     .top-nav button.nav-link {
-      background: none; border: 0; color: inherit; font: inherit; font-size: 13.5px;
-      padding: 2px 0 4px; border-bottom: 2px solid transparent; cursor: pointer;
+      background: none; border: 0; color: var(--color-neutral-300); font: inherit; font-size: 13.5px; font-weight: 500;
+      padding: 4px 0; border-bottom: 2px solid transparent; cursor: pointer;
+      transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
     }
-    .top-nav button.nav-link:hover { color: var(--color-accent); }
+    .top-nav button.nav-link:hover { color: var(--color-text); }
     .top-nav button.nav-link[aria-current="page"] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 
     .nav-user-wrap { position: relative; display: inline-flex; align-items: center; gap: 8px; }
     .household-pill-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      background: var(--color-surface); border: 1px solid var(--color-divider);
-      color: var(--color-neutral-200); border-radius: 999px;
-      padding: 4px 11px 4px 9px; font-size: 12px; cursor: pointer; font-family: inherit;
+      background: var(--color-bg); border: 1px solid var(--color-divider);
+      color: var(--color-text); border-radius: var(--radius-md);
+      padding: 5px 10px; font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
     }
     .household-pill-btn:hover { border-color: var(--color-accent); }
     .nav-user {
       display: inline-flex; align-items: center; justify-content: center;
       width: 28px; height: 28px; border-radius: 50%;
-      background: var(--color-accent-800); color: var(--color-accent-100);
+      color: #ffffff;
       font-size: 11px; font-weight: 600; border: 0; cursor: pointer;
     }
     .nav-user-menu {
-      position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
-      min-width: 248px; display: flex; flex-direction: column; gap: 2px;
+      position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+      min-width: 256px; display: flex; flex-direction: column; gap: 2px;
       padding: 8px; background: var(--color-surface);
-      border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
     }
     .nav-user-header {
-      padding: 6px 10px 9px; border-bottom: 1px solid var(--color-divider); margin-bottom: 4px;
+      padding: 6px 10px 8px; border-bottom: 1px solid var(--color-divider); margin-bottom: 4px;
     }
-    .nav-menu-section { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-neutral-500); padding: 6px 10px 3px; }
+    .nav-menu-section { font-size: 12px; font-weight: 500; color: var(--color-neutral-400); padding: 6px 10px 4px; }
     .nav-menu-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 10px; border-radius: var(--radius-sm); background: transparent; border: 0;
+      padding: 8px 10px; border-radius: var(--radius-sm); background: transparent; border: 0;
       color: var(--color-text); font: inherit; font-size: 13px; cursor: pointer; text-align: left; width: 100%;
+      transition: background-color 150ms var(--ease-out);
     }
-    .nav-menu-item:hover { background: rgba(255,255,255,0.06); }
-    .nav-menu-item.active { color: var(--color-accent-200); background: rgba(145,132,217,0.14); }
+    .nav-menu-item:hover { background: var(--color-surface-2); }
+    .nav-menu-item.active { color: var(--color-accent-100); background: var(--color-accent-800); font-weight: 500; }
 
     /* ── Main Layout & Primitives ─────────────────────────────────────────── */
-    .page { padding: 26px 28px 64px; max-width: 1220px; margin: 0 auto; }
+    .page { padding: 28px 28px 64px; max-width: 1220px; margin: 0 auto; }
     .page-header { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
     .page-title-group { margin-right: auto; min-width: 0; }
-    .page-subline { margin: 0; font-size: 13px; color: var(--color-neutral-400); }
+    .page-subline { margin: 0; font-size: 13.5px; color: var(--color-neutral-400); }
     .page-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       cursor: pointer; text-decoration: none; font-family: inherit; font-weight: 500;
-      font-size: 13px; line-height: 1.2; color: var(--color-text);
+      font-size: 13.5px; line-height: 1.2; min-height: 36px; color: var(--color-text);
       background: transparent; border: 1px solid transparent;
-      padding: 7px 13px; border-radius: var(--radius-md); transition: background 0.12s, border-color 0.12s;
+      padding: 7px 14px; border-radius: var(--radius-md);
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 120ms var(--ease-out);
     }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn-sm { font-size: 12px; padding: 5px 10px; }
-    .btn-primary { color: var(--color-accent-200); border-color: var(--color-accent); background: rgba(145,132,217,0.10); }
-    .btn-primary:hover:not(:disabled) { background: rgba(145,132,217,0.20); }
-    .btn-secondary { border-color: var(--color-divider); }
-    .btn-secondary:hover:not(:disabled) { background: rgba(255,255,255,0.06); }
-    .btn-ghost { color: var(--color-accent); padding-inline: 7px; }
-    .btn-ghost:hover:not(:disabled) { background: rgba(145,132,217,0.10); }
-    .btn-danger { color: var(--color-danger); border-color: rgba(229,138,138,0.4); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { font-size: 12.5px; min-height: 32px; padding: 5px 10px; }
+    .btn-primary {
+      color: var(--btn-primary-text);
+      border-color: var(--btn-primary-bg);
+      background: var(--btn-primary-bg);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
+    .btn-secondary {
+      background: var(--color-surface);
+      border-color: var(--color-divider);
+      color: var(--color-text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--color-surface-2); border-color: var(--color-neutral-600); }
+    .btn-ghost { color: var(--color-accent); padding-inline: 8px; }
+    .btn-ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+    .btn-danger { color: var(--color-danger); border-color: color-mix(in srgb, var(--color-danger) 40%, transparent); background: transparent; }
     .btn-danger:hover:not(:disabled) { background: var(--color-danger-bg); }
 
     .card {
       display: flex; flex-direction: column; gap: 8px;
-      padding: 18px; border-radius: var(--radius-md); background: var(--color-surface);
+      padding: 20px; border-radius: var(--radius-lg); background: var(--color-surface);
+      border: 1px solid var(--color-divider);
+      box-shadow: var(--shadow-sm);
     }
-    .card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); font-weight: 600; }
-    .card-title { font-size: 16.5px; font-weight: 500; line-height: 1.2; }
-    .card-body { margin: 0; font-size: 13px; color: var(--color-neutral-300); }
-    .card-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; color: var(--color-neutral-400); }
+    .card-kicker { font-size: 12px; letter-spacing: 0.01em; color: var(--color-accent); font-weight: 500; }
+    .card-title { font-size: 16px; font-weight: 600; line-height: 1.25; }
+    .card-body { margin: 0; font-size: 13.5px; color: var(--color-neutral-300); }
+    .card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--color-neutral-400); font-variant-numeric: tabular-nums; }
 
     .tag {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500;
-      letter-spacing: 0.02em; padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500;
+      padding: 3px 8px; border-radius: var(--radius-sm); white-space: nowrap;
     }
     .tag-accent { background: var(--color-accent-800); color: var(--color-accent-100); }
-    .tag-neutral { background: var(--color-neutral-800); color: var(--color-neutral-100); }
-    .tag-warn { background: var(--color-warn-bg); color: var(--color-warn); border: 1px solid rgba(217,185,138,0.3); }
-    .tag-danger { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid rgba(229,138,138,0.3); }
-    .tag-ok { background: var(--color-ok-bg); color: var(--color-ok); border: 1px solid rgba(136,207,166,0.3); }
-    .tag-shared { background: var(--color-shared-bg); color: var(--color-shared); border: 1px solid rgba(142,184,255,0.35); }
-    .tag-private { background: rgba(255,255,255,0.06); color: var(--color-neutral-300); border: 1px solid var(--color-neutral-700); }
+    .tag-neutral { background: var(--color-surface-2); color: var(--color-neutral-200); border: 1px solid var(--color-divider); }
+    .tag-warn { background: var(--color-warn-bg); color: var(--color-warn); border: 1px solid color-mix(in srgb, var(--color-warn) 30%, transparent); }
+    .tag-danger { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent); }
+    .tag-ok { background: var(--color-ok-bg); color: var(--color-ok); border: 1px solid color-mix(in srgb, var(--color-ok) 30%, transparent); }
+    .tag-shared { background: var(--color-shared-bg); color: var(--color-shared); border: 1px solid color-mix(in srgb, var(--color-shared) 30%, transparent); }
+    .tag-private { background: var(--color-surface-2); color: var(--color-neutral-300); border: 1px solid var(--color-divider); }
 
     .seg {
       display: inline-flex; overflow-x: auto; max-width: 100%;
       border: 1px solid var(--color-divider); border-radius: var(--radius-md);
-      background: rgba(255,255,255,0.02);
+      background: var(--color-surface);
     }
     .seg-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; font: inherit; font-size: 13px; color: var(--color-neutral-300);
+      padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 500; color: var(--color-neutral-300);
       background: transparent; border: 0; border-left: 1px solid var(--color-divider);
       cursor: pointer; white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
     }
     .seg-btn:first-child { border-left: 0; }
-    .seg-btn:hover { background: rgba(255,255,255,0.05); }
+    .seg-btn:hover { background: var(--color-surface-2); color: var(--color-text); }
     .seg-btn[aria-selected="true"] {
       color: var(--color-accent-100);
-      background: rgba(145,132,217,0.16);
-      box-shadow: inset 0 0 0 1px var(--color-accent);
+      background: var(--color-accent-800);
+      font-weight: 600;
     }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; color: var(--color-neutral-400); }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12.5px; font-weight: 500; color: var(--color-neutral-300); }
     .input, select.input, textarea.input {
-      width: 100%; min-height: 36px; padding: 7px 10px; font: inherit; font-size: 13.5px;
-      color: var(--color-text); background: var(--color-bg);
+      width: 100%; min-height: 38px; padding: 8px 12px; font: inherit; font-size: 13.5px;
+      color: var(--color-text); background: var(--color-surface);
       border: 1px solid var(--color-divider); border-radius: var(--radius-md);
     }
     .input:focus { outline: none; border-color: var(--color-accent); }
@@ -287,26 +490,39 @@
     }
     .person-chips { display: inline-flex; align-items: center; gap: 4px; }
 
+    /* ── Today Hero (Aurora Field LED-Matrix Textured Card) ───────────────── */
     .hero-active {
-      background: linear-gradient(135deg, #262a60 0%, #1a1c33 58%, var(--color-bg) 100%);
-      border: 1px solid var(--color-accent-800);
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      padding: 24px;
     }
+    .hero-active::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='13' height='13' viewBox='0 0 13 13' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='2' y='2' width='9' height='9' rx='2.4' fill='none' stroke='%230b2016' stroke-opacity='0.065' stroke-width='1'/%3E%3Ccircle cx='6.5' cy='6.5' r='1.1' fill='%23ffffff' fill-opacity='0.18'/%3E%3C/svg%3E");
+      background-size: 13px 13px;
+    }
+    .hero-active > * { position: relative; z-index: 1; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .split-main-rail { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; align-items: start; }
     @media (max-width: 900px) { .split-main-rail { grid-template-columns: 1fr; } }
 
-    /* ── Clearly Obvious Private <-> Shared Slider ────────────────────────── */
+    /* ── Flat Private <-> Shared Slider (Unslopped · Exact Nested Radii) ──── */
+    /* Outer 8px - padding 2px = Inner 6px */
     .vis-slider {
       display: inline-flex;
       align-items: center;
-      padding: 3px;
-      border-radius: 999px;
-      background: var(--color-bg);
-      border: 1px solid var(--color-neutral-700);
+      padding: 2px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-divider);
       gap: 2px;
       user-select: none;
     }
@@ -314,26 +530,27 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 11px;
-      border-radius: 999px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
       border: 0;
       background: transparent;
-      color: var(--color-neutral-500);
+      color: var(--color-neutral-400);
       font: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
     }
     .vis-slider button.is-private {
-      background: var(--color-neutral-800);
-      color: var(--color-neutral-100);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
     }
     .vis-slider button.is-shared {
-      background: linear-gradient(135deg, #5469d4 0%, #7d6ce0 100%);
+      background: var(--color-shared);
       color: #ffffff;
-      box-shadow: 0 1px 8px rgba(125,108,224,0.45);
+      font-weight: 600;
     }
     .vis-slider.readonly { opacity: 0.72; }
     .vis-slider.readonly button { cursor: default; }
@@ -343,71 +560,76 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 15px 17px;
-      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
       background: var(--color-surface);
       border: 1px solid var(--color-divider);
       border-left: 3px solid var(--color-neutral-600);
-      transition: border-color 0.15s;
+      transition: border-color 150ms var(--ease-out);
     }
     .booking-card.is-shared { border-left-color: var(--color-shared); }
-    .booking-card.is-private { border-left-color: var(--color-warn); background: color-mix(in srgb, var(--color-surface) 92%, #11121c); }
+    .booking-card.is-private { border-left-color: var(--color-warn); }
     .booking-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .booking-subtoggles {
       display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      padding-top: 8px; border-top: 1px solid var(--color-divider); font-size: 12px; color: var(--color-neutral-400);
+      padding-top: 10px; border-top: 1px solid var(--color-divider); font-size: 12.5px; color: var(--color-neutral-400);
     }
     .booking-subtoggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
-    /* ── Linter Warnings Panel ────────────────────────────────────────────── */
+    /* ── Flat Linter Warnings Panel ───────────────────────────────────────── */
     .linter-panel {
-      display: grid; gap: 8px; padding: 14px 16px; margin-bottom: 18px;
-      border-radius: var(--radius-md);
-      background: rgba(35, 37, 50, 0.85);
-      border: 1px solid rgba(217, 185, 138, 0.35);
+      display: grid; gap: 8px; padding: 16px; margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      background: color-mix(in srgb, var(--color-warn) 7%, var(--color-surface));
+      border: 1px solid color-mix(in srgb, var(--color-warn) 32%, transparent);
     }
     .linter-row {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 8px 10px; border-radius: 6px; background: rgba(255,255,255,0.03);
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-divider);
       font-size: 13px;
     }
     .linter-row.sev-error { border-left: 3px solid var(--color-danger); }
     .linter-row.sev-gap { border-left: 3px solid var(--color-warn); }
     .linter-row.sev-tip { border-left: 3px solid var(--color-accent); }
 
-    /* ── Cancellation Radar Strip ─────────────────────────────────────────── */
+    /* ── Flat Cancellation Radar Strip ────────────────────────────────────── */
     .radar-strip {
-      display: grid; gap: 10px; padding: 16px 18px; margin-bottom: 20px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(217,185,138,0.09) 0%, var(--color-surface) 60%);
-      border: 1px solid rgba(217,185,138,0.35);
+      display: grid; gap: 10px; padding: 16px 20px; margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      background: color-mix(in srgb, var(--color-warn) 7%, var(--color-surface));
+      border: 1px solid color-mix(in srgb, var(--color-warn) 32%, transparent);
     }
     .radar-item {
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding: 10px 12px; border-radius: 6px; background: rgba(22,24,38,0.55);
+      padding: 12px; border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-divider);
     }
 
     /* ── Decision Board Cards ─────────────────────────────────────────────── */
     .option-card {
-      display: flex; flex-direction: column; gap: 10px; padding: 16px;
-      border-radius: var(--radius-md); background: var(--color-surface);
+      display: flex; flex-direction: column; gap: 12px; padding: 18px;
+      border-radius: var(--radius-lg); background: var(--color-surface);
       border: 1px solid var(--color-divider);
     }
     .option-card.is-winner { border-color: var(--color-ok); box-shadow: 0 0 0 1px var(--color-ok); }
-    .option-card.is-archived { opacity: 0.48; }
+    .option-card.is-archived { opacity: 0.5; }
     .vote-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .vote-btn {
-      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
-      border-radius: 6px; border: 1px solid var(--color-divider);
-      background: transparent; color: var(--color-neutral-300); font: inherit; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+      border-radius: var(--radius-sm); border: 1px solid var(--color-divider);
+      background: var(--color-surface); color: var(--color-neutral-300); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
     }
-    .vote-btn:hover { background: rgba(255,255,255,0.06); }
-    .vote-btn.active { border-color: var(--color-accent); color: var(--color-accent-100); background: rgba(145,132,217,0.18); }
+    .vote-btn:hover { background: var(--color-surface-2); color: var(--color-text); }
+    .vote-btn.active { border-color: var(--color-accent); color: var(--color-accent-100); background: var(--color-accent-800); font-weight: 600; }
 
     /* ── Masked Value ─────────────────────────────────────────────────────── */
     .masked-btn {
       background: none; border: 0; padding: 0; font: inherit; font-family: var(--font-mono);
-      font-size: 12.5px; color: var(--color-neutral-200); cursor: pointer;
+      font-size: 12.5px; color: var(--color-text); cursor: pointer;
       border-bottom: 1px dotted var(--color-neutral-500);
     }
     .masked-btn:hover { color: var(--color-accent); }
@@ -416,8 +638,8 @@
     /* ── Dialog / Modal ───────────────────────────────────────────────────── */
     .dialog-backdrop {
       position: fixed; inset: 0; z-index: 120;
-      display: flex; align-items: center; justify-content: center; padding: 18px;
-      background: rgba(10, 12, 20, 0.72); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(11, 29, 22, 0.45); backdrop-filter: blur(4px);
     }
     .dialog {
       width: min(560px, 100%); max-height: 90vh; display: flex; flex-direction: column; gap: 14px;
@@ -426,31 +648,38 @@
     }
     .dialog-wide { width: min(780px, 100%); }
     .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 6px; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; }
 
     /* ── Quota Meter & Tables ─────────────────────────────────────────────── */
-    .meter-track { height: 8px; border-radius: 999px; background: var(--color-neutral-800); overflow: hidden; }
-    .meter-fill { height: 100%; border-radius: 999px; background: var(--color-accent); transition: width 0.2s; }
+    .meter-track { height: 8px; border-radius: var(--radius-sm); background: var(--color-neutral-800); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: var(--radius-sm); background: var(--color-accent); transition: width 200ms var(--ease-out); }
     .table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .table th {
-      text-align: left; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--color-neutral-500); padding: 8px; border-bottom: 1px solid var(--color-divider);
+      text-align: left; font-size: 12px; font-weight: 500; letter-spacing: 0.01em;
+      color: var(--color-neutral-400); padding: 8px; border-bottom: 1px solid var(--color-divider);
     }
-    .table td { padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: middle; }
+    .table td { padding: 10px 8px; border-bottom: 1px solid var(--color-divider); vertical-align: middle; font-variant-numeric: tabular-nums; }
+    .table tr:last-child td { border-bottom: 0; }
 
     /* ── Toast / Status Notice ────────────────────────────────────────────── */
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 150;
       padding: 10px 16px; border-radius: var(--radius-md);
-      background: #2b2741; border: 1px solid var(--color-accent);
-      color: var(--color-accent-100); font-size: 13px; box-shadow: var(--shadow-md);
+      background: var(--toast-bg); border: 1px solid var(--color-accent);
+      color: var(--toast-text); font-size: 13px; box-shadow: var(--shadow-md);
       max-width: 380px;
     }
 
     /* ── Printable Travel Packet ──────────────────────────────────────────── */
     .packet-sheet {
-      background: #1b1e2e; border: 1px solid var(--color-divider);
-      border-radius: var(--radius-lg); padding: 22px 24px; display: grid; gap: 18px;
+      background: var(--packet-bg); border: 1px solid var(--color-divider);
+      border-radius: var(--radius-lg); padding: 24px; display: grid; gap: 20px;
+    }
+    @media (max-width: 640px) {
+      .sim-bar { padding: 8px 16px; gap: 8px; }
+      .sim-pill { display: none; }
+      .top-nav { padding: 10px 16px; gap: 12px; }
+      .page { padding: 20px 16px 48px; }
     }
     @media print {
       .sim-bar, .top-nav, .no-print { display: none !important; }
@@ -475,26 +704,26 @@
         name: "Roberts Family",
         dekId: "dek_roberts_v2",
         r2Prefix: "tenants/hh_roberts/",
-        forwardAddress: "h-9f3a2c@trips.badgerops.foo",
+        forwardAddress: "brisk-otter-k7m4@in.thetravelhq.app",
         aiUsed: 14,
         aiLimit: 50,
         byoAnthropic: false,
         members: [
-          { userId: "u_sol", name: "Sol Roberts", email: "sol@gmail.com", role: "owner", authSubject: "google|10849201" },
-          { userId: "u_alex", name: "Alex Roberts", email: "alex@gmail.com", role: "adult", authSubject: "google|10849255" },
-          { userId: "u_pat", name: "Grandma Pat", email: "pat.roberts@gmail.com", role: "viewer", authSubject: "google|10849302" },
+          { userId: "u_sol", name: "Sol Roberts", email: "sol@thetravelhq.app", role: "owner", authSubject: "google|10849201" },
+          { userId: "u_alex", name: "Alex Roberts", email: "alex@thetravelhq.app", role: "adult", authSubject: "google|10849255" },
+          { userId: "u_pat", name: "Grandma Pat", email: "pat.roberts@example.com", role: "viewer", authSubject: "google|10849302" },
         ],
         invites: [
-          { id: "inv_1", email: "sister.jules@gmail.com", role: "adult", kind: "join_household", expiresIn: "6 days", token: "inv_jules_8a9f" },
+          { id: "inv_1", email: "sister.jules@example.com", role: "adult", kind: "join_household", expiresIn: "6 days", token: "inv_jules_8a9f" },
         ],
         auditLog: [
           { at: "2026-11-30 20:41", actor: "Sol Roberts", event: "key_rotated", detail: "Wrapped household DEK under KEK server-v2" },
           { at: "2026-11-29 18:12", actor: "Alex Roberts", event: "document_reveal", detail: "Revealed passport number for Sol Roberts" },
-          { at: "2026-11-27 09:05", actor: "Sol Roberts", event: "member_invited", detail: "Invited sister.jules@gmail.com as adult" },
+          { at: "2026-11-27 09:05", actor: "Sol Roberts", event: "member_invited", detail: "Invited sister.jules@example.com as adult" },
         ],
         icsFeeds: [
-          { id: "ics_1", scope: "Whole household (Roberts Family)", includeConfirmations: false, url: "https://travelhq.badgerops.foo/api/calendar/tok_rob_91x8a.ics", createdAt: "2026-11-15" },
-          { id: "ics_2", scope: "Grandma Pat only", includeConfirmations: false, url: "https://travelhq.badgerops.foo/api/calendar/tok_pat_44k2m.ics", createdAt: "2026-11-20" },
+          { id: "ics_1", scope: "Whole household (Roberts Family)", includeConfirmations: false, url: "https://app.thetravelhq.app/api/calendar/tok_rob_91x8a.ics", createdAt: "2026-11-15" },
+          { id: "ics_2", scope: "Grandma Pat only", includeConfirmations: false, url: "https://app.thetravelhq.app/api/calendar/tok_pat_44k2m.ics", createdAt: "2026-11-20" },
         ],
         cards: [
           {
@@ -537,20 +766,20 @@
         name: "Chen Family",
         dekId: "dek_chen_v2",
         r2Prefix: "tenants/hh_chen/",
-        forwardAddress: "h-4c8e71@trips.badgerops.foo",
+        forwardAddress: "calm-cedar-4c8e@in.thetravelhq.app",
         aiUsed: 6,
         aiLimit: 50,
         byoAnthropic: true,
         members: [
-          { userId: "u_maya", name: "Maya Chen", email: "maya.chen@gmail.com", role: "owner", authSubject: "google|20991104" },
-          { userId: "u_dan", name: "Dan Chen", email: "dan.chen@gmail.com", role: "adult", authSubject: "google|20991188" },
+          { userId: "u_maya", name: "Maya Chen", email: "maya.chen@example.com", role: "owner", authSubject: "google|20991104" },
+          { userId: "u_dan", name: "Dan Chen", email: "dan.chen@example.com", role: "adult", authSubject: "google|20991188" },
         ],
         invites: [],
         auditLog: [
           { at: "2026-11-28 14:22", actor: "Maya Chen", event: "trip_joined", detail: "Accepted household invite to Maui Family Reunion 2027" },
         ],
         icsFeeds: [
-          { id: "ics_c1", scope: "Whole household (Chen Family)", includeConfirmations: false, url: "https://travelhq.badgerops.foo/api/calendar/tok_chn_77b1z.ics", createdAt: "2026-11-28" },
+          { id: "ics_c1", scope: "Whole household (Chen Family)", includeConfirmations: false, url: "https://app.thetravelhq.app/api/calendar/tok_chn_77b1z.ics", createdAt: "2026-11-28" },
         ],
         cards: [
           {
@@ -576,13 +805,13 @@
         name: "Extended Ski Crew",
         dekId: "dek_ski_v2",
         r2Prefix: "tenants/hh_ski/",
-        forwardAddress: "h-7d1b09@trips.badgerops.foo",
+        forwardAddress: "pine-ridge-7d1b@in.thetravelhq.app",
         aiUsed: 2,
         aiLimit: 50,
         byoAnthropic: false,
         members: [
-          { userId: "u_sol", name: "Sol Roberts", email: "sol@gmail.com", role: "owner", authSubject: "google|10849201" },
-          { userId: "u_maya", name: "Maya Chen", email: "maya.chen@gmail.com", role: "adult", authSubject: "google|20991104" },
+          { userId: "u_sol", name: "Sol Roberts", email: "sol@thetravelhq.app", role: "owner", authSubject: "google|10849201" },
+          { userId: "u_maya", name: "Maya Chen", email: "maya.chen@example.com", role: "adult", authSubject: "google|20991104" },
         ],
         invites: [],
         auditLog: [],
@@ -592,13 +821,21 @@
     };
 
     const PERSONAS = [
-      { id: "p_sol", userId: "u_sol", name: "Sol Roberts", email: "sol@gmail.com", initials: "SR", color: "#5d5294", households: ["hh_roberts", "hh_ski"], defaultHousehold: "hh_roberts" },
-      { id: "p_alex", userId: "u_alex", name: "Alex Roberts", email: "alex@gmail.com", initials: "AR", color: "#3d6b7d", households: ["hh_roberts"], defaultHousehold: "hh_roberts" },
-      { id: "p_pat", userId: "u_pat", name: "Grandma Pat", email: "pat.roberts@gmail.com", initials: "GP", color: "#7d5b4c", households: ["hh_roberts"], defaultHousehold: "hh_roberts" },
-      { id: "p_maya", userId: "u_maya", name: "Maya Chen", email: "maya.chen@gmail.com", initials: "MC", color: "#3f7a62", households: ["hh_chen", "hh_ski"], defaultHousehold: "hh_chen" },
+      { id: "p_sol", userId: "u_sol", name: "Sol Roberts", email: "sol@thetravelhq.app", initials: "SR", color: "#1b5e3c", households: ["hh_roberts", "hh_ski"], defaultHousehold: "hh_roberts" },
+      { id: "p_alex", userId: "u_alex", name: "Alex Roberts", email: "alex@thetravelhq.app", initials: "AR", color: "#2a668a", households: ["hh_roberts"], defaultHousehold: "hh_roberts" },
+      { id: "p_pat", userId: "u_pat", name: "Grandma Pat", email: "pat.roberts@example.com", initials: "GP", color: "#8f5c14", households: ["hh_roberts"], defaultHousehold: "hh_roberts" },
+      { id: "p_maya", userId: "u_maya", name: "Maya Chen", email: "maya.chen@example.com", initials: "MC", color: "#3d6b56", households: ["hh_chen", "hh_ski"], defaultHousehold: "hh_chen" },
+    ];
+
+    const THEMES = [
+      { id: "aurora-field", label: "Aurora Field (Light)" },
+      { id: "fuji-morning", label: "Fuji Morning (Light)" },
+      { id: "kelp-forest", label: "Kelp Forest (Dark)" },
+      { id: "nocturne", label: "Nocturne (Dark)" },
     ];
 
     const STATE = {
+      themeId: "aurora-field",
       personaId: "p_sol",
       activeHouseholdId: "hh_roberts",
       route: "trip",          // 'today' | 'trip' | 'cards' | 'settings'
@@ -639,10 +876,10 @@
             { email: "uncle.sam@gmail.com", name: "Uncle Sam", role: "viewer" },
           ],
           travelers: [
-            { id: "tr_sol", name: "Sol Roberts", initials: "SR", householdId: "hh_roberts", phone: "+1 555-0142", color: "#5d5294" },
-            { id: "tr_alex", name: "Alex Roberts", initials: "AR", householdId: "hh_roberts", phone: "+1 555-0143", color: "#3d6b7d" },
-            { id: "tr_pat", name: "Grandma Pat", initials: "GP", householdId: "hh_roberts", phone: "+1 555-0199", color: "#7d5b4c" },
-            { id: "tr_maya", name: "Maya Chen", initials: "MC", householdId: "hh_chen", phone: "+1 555-0181", color: "#3f7a62" },
+            { id: "tr_sol", name: "Sol Roberts", initials: "SR", householdId: "hh_roberts", phone: "+1 555-0142", color: "#1b5e3c" },
+            { id: "tr_alex", name: "Alex Roberts", initials: "AR", householdId: "hh_roberts", phone: "+1 555-0143", color: "#2a668a" },
+            { id: "tr_pat", name: "Grandma Pat", initials: "GP", householdId: "hh_roberts", phone: "+1 555-0199", color: "#8f5c14" },
+            { id: "tr_maya", name: "Maya Chen", initials: "MC", householdId: "hh_chen", phone: "+1 555-0181", color: "#3d6b56" },
             { id: "tr_dan", name: "Dan Chen", initials: "DC", householdId: "hh_chen", phone: "+1 555-0182", color: "#4e6d8a" },
           ],
         },
@@ -657,8 +894,8 @@
           collaboratorHouseholds: [],
           collaboratorUsers: [],
           travelers: [
-            { id: "tr_sol", name: "Sol Roberts", initials: "SR", householdId: "hh_roberts", color: "#5d5294" },
-            { id: "tr_alex", name: "Alex Roberts", initials: "AR", householdId: "hh_roberts", color: "#3d6b7d" },
+            { id: "tr_sol", name: "Sol Roberts", initials: "SR", householdId: "hh_roberts", color: "#1b5e3c" },
+            { id: "tr_alex", name: "Alex Roberts", initials: "AR", householdId: "hh_roberts", color: "#2a668a" },
           ],
         },
         {
@@ -1009,10 +1246,10 @@
     function renderSimBar() {
       const p = currentPersona();
       const hh = currentHousehold();
-      const role = currentRole();
       return `
         <div class="sim-bar">
-          <span class="sim-badge">Interactive Mockup</span>
+          <a class="sim-back" href="./index.html">← thetravelhq.app</a>
+          <span class="sim-badge">Interactive Simulator</span>
           <label style="display:inline-flex;align-items:center;gap:6px;">
             <span class="text-muted">Acting as:</span>
             <select class="sim-select" id="sim-persona">
@@ -1023,10 +1260,15 @@
               }).join("")}
             </select>
           </label>
-          <span class="sim-pill" title="Active tenant header sent to API">X-Travel-HQ-Household: ${hh.id}</span>
+          <label style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="text-muted">Theme:</span>
+            <select class="sim-select" id="sim-theme" aria-label="Simulator theme">
+              ${THEMES.map((t) => `<option value="${t.id}" ${t.id === STATE.themeId ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
+            </select>
+          </label>
           <span class="sim-pill" title="Active encryption key & R2 isolation prefix">${ICON.shield} ${hh.dekId} · ${hh.r2Prefix}</span>
           <div class="sim-actions">
-            <button class="btn btn-sm btn-primary" data-action="openAuthDemo">Preview Google SSO &amp; Invite Gate</button>
+            <button class="btn btn-sm btn-secondary" data-action="openAuthDemo">Google SSO &amp; Invite Gate</button>
           </div>
         </div>
       `;
@@ -1039,7 +1281,7 @@
       return `
         <nav class="top-nav">
           <a class="nav-brand" data-route="today">
-            <span style="color:var(--color-accent)">${ICON.plane}</span>
+            <span class="nav-brand-mark">${ICON.plane}</span>
             <span>Travel HQ</span>
           </a>
           <button class="nav-link" data-route="today" aria-current="${STATE.route === "today" ? "page" : ""}">Today</button>
@@ -1051,27 +1293,27 @@
             <button class="household-pill-btn" data-action="toggleAccountMenu" title="Switch active household (X-Travel-HQ-Household)">
               ${ICON.home}
               <span>${esc(hh.name)}</span>
-              <span class="tag tag-neutral" style="padding:1px 6px;font-size:10px;">${role}</span>
+              <span class="tag tag-neutral" style="padding:1px 6px;font-size:11px;">${role}</span>
             </button>
             <button class="nav-user" data-action="toggleAccountMenu" style="background:${p.color}">${p.initials}</button>
             ${STATE.accountMenuOpen ? `
               <div class="nav-user-menu">
                 <div class="nav-user-header">
-                  <div style="font-size:13.5px;font-weight:500;">${esc(p.name)}</div>
-                  <div class="text-muted" style="font-size:11.5px;">${esc(p.email)}</div>
+                  <div style="font-size:13.5px;font-weight:600;">${esc(p.name)}</div>
+                  <div class="text-muted" style="font-size:12px;">${esc(p.email)}</div>
                 </div>
-                <div class="nav-menu-section">Switch Household (GET /api/households)</div>
+                <div class="nav-menu-section">Switch household</div>
                 ${p.households.map((hid) => {
                   const h = HOUSEHOLDS[hid];
                   const hr = h.members.find((m) => m.userId === p.userId)?.role ?? "viewer";
                   return `
                     <button class="nav-menu-item ${hid === hh.id ? "active" : ""}" data-switch-hh="${hid}">
                       <span>${esc(h.name)}</span>
-                      <span class="tag tag-neutral" style="font-size:10px;">${hr}</span>
+                      <span class="tag tag-neutral" style="font-size:11px;">${hr}</span>
                     </button>
                   `;
                 }).join("")}
-                <div class="nav-menu-section">Quick Actions</div>
+                <div class="nav-menu-section">Quick actions</div>
                 <button class="nav-menu-item" data-route="settings">Members, Invites &amp; Security</button>
                 <button class="nav-menu-item" data-action="openAuthDemo">Sign-In / Invite-Only Flow</button>
               </div>
@@ -1127,7 +1369,7 @@
       return `
         <header class="page-header">
           <div class="page-title-group">
-            <h3>Good evening, ${esc(firstName)}</h3>
+            <h3>Today</h3>
             <p class="page-subline">Active household: <strong>${esc(hh.name)}</strong> · Isolated via <code>${hh.dekId}</code></p>
           </div>
           <div class="page-actions">
@@ -1138,10 +1380,10 @@
         <section class="radar-strip">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <div>
-              <div class="card-kicker" style="color:var(--color-warn);">Free-Cancellation Radar (#87)</div>
-              <h5 style="margin:3px 0 0;">Deadlines coming up in the next 14 days</h5>
+              <div class="card-kicker" style="color:var(--color-warn);">Free-Cancellation Radar</div>
+              <h5 style="margin:2px 0 0;">Deadlines coming up in the next 14 days</h5>
             </div>
-            <span class="tag tag-warn">${upcomingDeadlines.length} active cutoff${upcomingDeadlines.length === 1 ? "" : "s"}</span>
+            <span class="tag tag-warn num">${upcomingDeadlines.length} active cutoff${upcomingDeadlines.length === 1 ? "" : "s"}</span>
           </div>
           ${upcomingDeadlines.map((b) => {
             const added = STATE.checklistReminders.includes(b.id);
@@ -1232,8 +1474,8 @@
           <section class="linter-panel no-print" aria-label="Trip Linter warnings">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:8px;">
-                <span class="card-kicker" style="color:var(--color-warn);">Trip Linter (#86)</span>
-                <span class="text-muted" style="font-size:12px;">${activeWarnings.length} active check${activeWarnings.length === 1 ? "" : "s"}</span>
+                <span class="card-kicker" style="color:var(--color-warn);">Trip Linter</span>
+                <span class="text-muted num" style="font-size:12.5px;">${activeWarnings.length} active check${activeWarnings.length === 1 ? "" : "s"}</span>
               </div>
               ${dismissedCount > 0 ? `
                 <button class="btn btn-sm btn-ghost" data-action="toggleDismissedWarnings">
@@ -1306,8 +1548,8 @@
                   <div class="booking-top">
                     <div style="min-width:0;flex:1;">
                       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <span style="font-weight:500;font-size:15px;">${esc(b.title)}</span>
-                        <span class="tag tag-neutral" style="text-transform:uppercase;font-size:10px;">${b.kind}</span>
+                        <span style="font-weight:600;font-size:15px;">${esc(b.title)}</span>
+                        <span class="tag tag-neutral" style="text-transform:capitalize;">${b.kind}</span>
                         ${b.refundability === "refundable" ? `<span class="tag tag-ok">Refundable${b.cancelBy ? ` until ${b.cancelBy}` : ""}</span>` : ""}
                         ${b.refundability === "credit_only" ? `<span class="tag tag-warn">Credit only</span>` : ""}
                       </div>
@@ -1421,7 +1663,7 @@
       return `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <div>
-            <span class="card-kicker">Pre-Booking Decision Board (#88)</span>
+            <span class="card-kicker">Pre-booking Decision Board</span>
             <h4 style="margin:3px 0 2px;">${esc(dg.title)}</h4>
             <p class="text-muted" style="margin:0;font-size:12.5px;">
               Undecided options stay out of Day View and Costs until a winner is picked. Each option has its own Private ↔ Shared slider.
@@ -1451,13 +1693,13 @@
                 <div class="card-title">${esc(opt.title)}</div>
                 <div class="card-meta">${esc(opt.location)}</div>
 
-                <div style="padding:10px 12px;border-radius:6px;background:rgba(255,255,255,0.03);">
-                  <div style="font-size:18px;font-weight:600;">
+                <div class="inset-box">
+                  <div class="num" style="font-size:18px;font-weight:600;">
                     ${fmtMoney(opt.costCents)}
-                    ${opt.pointsUsed ? `<span style="font-size:13px;font-weight:400;color:var(--color-accent-200);"> + ${opt.pointsUsed.toLocaleString()} ${esc(opt.pointsProgram)}</span>` : ""}
+                    ${opt.pointsUsed ? `<span style="font-size:13px;font-weight:500;color:var(--color-accent);"> + ${opt.pointsUsed.toLocaleString()} ${esc(opt.pointsProgram)}</span>` : ""}
                   </div>
                   ${netAfterCredit !== null ? `
-                    <div style="font-size:11.5px;color:var(--color-ok);margin-top:3px;">
+                    <div style="font-size:12px;color:var(--color-ok);margin-top:4px;font-weight:500;">
                       ${ICON.spark} Net ${fmtMoney(netAfterCredit)} after your unspent ${fmtMoney(unspentCredit.perk.valueCents)} ${esc(unspentCredit.card)} credit
                     </div>
                   ` : ""}
@@ -1503,19 +1745,19 @@
 
       return `
         <div class="grid-3" style="margin-bottom:18px;">
-          <div class="card" style="border:1px solid var(--color-accent);">
-            <span class="card-kicker">${esc(hh.name)} Total</span>
-            <div style="font-size:26px;font-weight:600;">${fmtMoney(myTotal)}</div>
+          <div class="card" style="border-color:var(--color-accent);">
+            <span class="card-kicker">${esc(hh.name)} total</span>
+            <div class="num" style="font-size:26px;font-weight:600;">${fmtMoney(myTotal)}</div>
             <div class="card-meta">Private (${fmtMoney(sum(myPrivate))}) + Your Shared (${fmtMoney(sum(myShared))})</div>
           </div>
-          <div class="card" style="border:1px solid var(--color-divider);">
-            <span class="card-kicker">Shared Group Costs (Opted-In)</span>
-            <div style="font-size:26px;font-weight:600;">${fmtMoney(groupSharedTotal)}</div>
+          <div class="card">
+            <span class="card-kicker">Shared group costs (opted-in)</span>
+            <div class="num" style="font-size:26px;font-weight:600;">${fmtMoney(groupSharedTotal)}</div>
             <div class="card-meta">Only items with both Shared + Share cost enabled</div>
           </div>
-          <div class="card" style="border:1px solid var(--color-divider);">
-            <span class="card-kicker">Other Households' Hidden Costs</span>
-            <div style="font-size:26px;font-weight:600;">${othersHiddenCost.length} items</div>
+          <div class="card">
+            <span class="card-kicker">Other households' hidden costs</span>
+            <div class="num" style="font-size:26px;font-weight:600;">${othersHiddenCost.length} items</div>
             <div class="card-meta">Schedule visible; spend kept private by owner</div>
           </div>
         </div>
@@ -1554,7 +1796,7 @@
       return `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;" class="no-print">
           <div>
-            <span class="card-kicker">Travel Packet &amp; Card Coverage Sheet (#89)</span>
+            <span class="card-kicker">Travel Packet &amp; Card Coverage Sheet</span>
             <p class="text-muted" style="margin:2px 0 0;font-size:12.5px;">Offline-ready, single-page travel-day briefing tailored to <strong>${esc(hh.name)}</strong>. Credit card protections stay strictly private to your household.</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
@@ -1576,7 +1818,7 @@
           </div>
 
           <div>
-            <h6 style="margin-bottom:8px;">What's Covered? (Linked via booking.paid_with_card_id)</h6>
+            <h6 style="margin-bottom:8px;">What's covered (linked to household payment cards)</h6>
             ${myCoveredBookings.length === 0 ? `<p class="text-muted" style="font-size:13px;">No bookings paid with a tracked ${esc(hh.name)} card yet.</p>` : `
               <table class="table">
                 <thead>
@@ -1601,19 +1843,19 @@
           </div>
 
           <div class="grid-2">
-            <div class="card" style="background:rgba(255,255,255,0.03);">
-              <h6>Key Addresses &amp; Confirmations</h6>
+            <div class="inset-box" style="display:flex;flex-direction:column;gap:8px;">
+              <h6>Key addresses &amp; confirmations</h6>
               ${bookings.map((b) => `
-                <div style="font-size:12.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--color-divider);">
                   <strong>${esc(b.title)}</strong><br/>
                   <span class="text-muted">${esc(b.location)} · ${esc(b.subtitle)}</span>
                 </div>
               `).join("")}
             </div>
-            <div class="card" style="background:rgba(255,255,255,0.03);">
-              <h6>Traveler Emergency Contacts</h6>
+            <div class="inset-box" style="display:flex;flex-direction:column;gap:8px;">
+              <h6>Traveler emergency contacts</h6>
               ${trip.travelers.map((t) => `
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--color-divider);">
                   <span><strong>${esc(t.name)}</strong> (${esc(HOUSEHOLDS[t.householdId].name)})</span>
                   <code>${esc(t.phone)}</code>
                 </div>
@@ -1629,7 +1871,7 @@
       `;
     }
 
-    /* ── View 3: Cards & Travel Protections (#89) ─────────────────────────── */
+    /* ── View 3: Cards & Travel Protections ───────────────────────────────── */
     function renderCards() {
       const hh = currentHousehold();
       return `
@@ -1645,14 +1887,14 @@
         ` : `
           <div class="grid-2">
             ${hh.cards.map((c) => `
-              <section class="card" style="border:1px solid var(--color-divider);gap:12px;">
+              <section class="card" style="gap:12px;">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;">
                   <span class="card-title">${esc(c.name)}</span>
-                  <span class="tag tag-accent">${c.pointsBalance.toLocaleString()} ${esc(c.pointsProgram)}</span>
+                  <span class="tag tag-accent num">${c.pointsBalance.toLocaleString()} ${esc(c.pointsProgram)}</span>
                 </div>
 
-                <div style="padding:10px 12px;border-radius:6px;background:rgba(145,132,217,0.07);border:1px solid var(--color-accent-800);font-size:12.5px;display:grid;gap:4px;">
-                  <div class="card-kicker">Travel Protections (#89)</div>
+                <div class="inset-accent" style="font-size:12.5px;display:grid;gap:4px;">
+                  <div class="card-kicker">Travel protections</div>
                   <div><strong>Rental Car:</strong> ${esc(c.protections.cdw)}</div>
                   <div><strong>Trip Delay:</strong> ${esc(c.protections.tripDelay)}</div>
                   <div><strong>Baggage:</strong> ${esc(c.protections.baggageDelay)}</div>
@@ -1660,9 +1902,9 @@
                 </div>
 
                 <div style="display:grid;gap:6px;">
-                  <h6>Credits &amp; Perks (toggle to test Trip Linter &amp; Decision Board!)</h6>
+                  <h6>Credits &amp; perks (toggle to test Trip Linter &amp; Decision Board)</h6>
                   ${c.perks.map((pk) => `
-                    <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.03);cursor:pointer;">
+                    <label class="inset-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:8px 10px;cursor:pointer;">
                       <span><strong>${esc(pk.name)}</strong> · ${fmtMoney(pk.valueCents)} (${pk.cadence}, resets ${pk.reset})</span>
                       <span style="display:inline-flex;align-items:center;gap:6px;">
                         <input type="checkbox" ${pk.used ? "checked" : ""} ${canWrite() ? `data-toggle-perk="${c.id}:${pk.id}"` : "disabled"} />
@@ -1688,15 +1930,15 @@
         <header class="page-header">
           <div class="page-title-group">
             <h3>Settings &amp; Tenancy — ${esc(hh.name)}</h3>
-            <p class="page-subline">Your role: <strong>${currentRole()}</strong> ${owner ? "(full household administration)" : "(owner-only controls locked via requireOwner() — #92)"}</p>
+            <p class="page-subline">Your role: <strong>${currentRole()}</strong> ${owner ? "(full household administration)" : "(owner-only controls locked via requireOwner())"}</p>
           </div>
         </header>
 
         <div class="grid-2">
-          <!-- Household Members & Invites (#85, #92) -->
-          <section class="card" style="border:1px solid var(--color-divider);">
+          <!-- Household Members & Invites -->
+          <section class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="card-kicker">Household Members &amp; Invites (#85, #92)</span>
+              <span class="card-kicker">Household members &amp; invites</span>
               ${!owner ? `<span class="tag tag-warn">${ICON.lock} Owner only</span>` : `<span class="tag tag-ok">Owner controls unlocked</span>`}
             </div>
             <table class="table">
@@ -1704,7 +1946,7 @@
               <tbody>
                 ${hh.members.map((m) => `
                   <tr>
-                    <td><strong>${esc(m.name)}</strong><br/><span class="text-muted" style="font-size:11.5px;">${esc(m.email)}</span></td>
+                    <td><strong>${esc(m.name)}</strong><br/><span class="text-muted" style="font-size:12px;">${esc(m.email)}</span></td>
                     <td><span class="tag ${m.role === "owner" ? "tag-accent" : "tag-neutral"}">${m.role}</span></td>
                     <td><code>${esc(m.authSubject)}</code></td>
                   </tr>
@@ -1714,9 +1956,9 @@
 
             ${hh.invites.length > 0 ? `
               <div style="margin-top:6px;">
-                <h6>Pending Pre-Loaded Invites</h6>
+                <h6>Pending pre-loaded invites</h6>
                 ${hh.invites.map((inv) => `
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:6px;background:rgba(255,255,255,0.03);font-size:12.5px;margin-top:4px;">
+                  <div class="inset-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12.5px;margin-top:4px;">
                     <span>${esc(inv.email)} · <span class="tag tag-neutral">${inv.role}</span> · exp ${inv.expiresIn}</span>
                     <span style="display:flex;gap:6px;">
                       <button class="btn btn-sm btn-secondary" data-copy-invite="${inv.token}">Copy Link</button>
@@ -1728,7 +1970,7 @@
             ` : ""}
 
             <form id="invite-member-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-              <input class="input" id="inv-email" type="email" placeholder="family.member@gmail.com" style="flex:1;min-width:170px;" ${owner ? "" : "disabled"} required />
+              <input class="input" id="inv-email" type="email" placeholder="family.member@example.com" style="flex:1;min-width:170px;" ${owner ? "" : "disabled"} required />
               <select class="input" id="inv-role" style="width:110px;" ${owner ? "" : "disabled"}>
                 <option value="adult">adult</option>
                 <option value="viewer">viewer</option>
@@ -1738,68 +1980,68 @@
             </form>
           </section>
 
-          <!-- Auto-Provisioned Email Ingest & AI Quota (#93, #94) -->
-          <section class="card" style="border:1px solid var(--color-divider);gap:12px;">
-            <span class="card-kicker">Email Ingest &amp; Workers AI Quota (#93, #94)</span>
+          <!-- Auto-Provisioned Email Ingest & AI Quota -->
+          <section class="card" style="gap:12px;">
+            <span class="card-kicker">Email ingest &amp; Workers AI quota</span>
             <div class="field">
-              <label>Auto-provisioned household forward address (catch-all subdomain)</label>
+              <label>Auto-provisioned household forward address</label>
               <div style="display:flex;gap:8px;">
                 <input class="input" value="${esc(hh.forwardAddress)}" readonly />
                 <button class="btn btn-secondary" data-action="regenAddress" ${owner ? "" : "disabled"}>Regenerate</button>
               </div>
-              <span class="text-muted" style="font-size:11.5px;">
+              <span class="text-muted" style="font-size:12px;">
                 Unguessable per-tenant address prevents address squatting &amp; existence oracles. Rejected/failed mail is logged here and <strong>never</strong> forwarded to a global operator inbox.
               </span>
             </div>
 
-            <div style="padding:12px;border-radius:6px;background:rgba(255,255,255,0.03);display:grid;gap:8px;">
+            <div class="inset-box" style="display:grid;gap:8px;">
               <div style="display:flex;justify-content:space-between;font-size:12.5px;">
                 <span><strong>Workers AI Monthly Quota</strong></span>
-                <span>${hh.byoAnthropic ? `<span class="tag tag-ok">BYO Anthropic Key · Uncapped</span>` : `${hh.aiUsed} / ${hh.aiLimit} extractions`}</span>
+                <span class="num">${hh.byoAnthropic ? `<span class="tag tag-ok">BYO Anthropic Key · Uncapped</span>` : `${hh.aiUsed} / ${hh.aiLimit} extractions`}</span>
               </div>
               <div class="meter-track"><div class="meter-fill" style="width:${hh.byoAnthropic ? 100 : pct}%;background:${hh.byoAnthropic ? "var(--color-ok)" : "var(--color-accent)"};"></div></div>
-              <div class="text-muted" style="font-size:11.5px;">Shared Workers AI extractions are capped per household to protect billing; BYO Anthropic API key is encrypted under <code>${hh.dekId}</code>.</div>
+              <div class="text-muted" style="font-size:12px;">Shared Workers AI extractions are capped per household to protect billing; BYO Anthropic API key is encrypted under <code>${hh.dekId}</code>.</div>
             </div>
           </section>
 
-          <!-- Encryption, R2 Isolation & Audit Log (#95) -->
-          <section class="card" style="border:1px solid var(--color-divider);gap:10px;">
-            <span class="card-kicker">Tenant Isolation: D1 + R2 + Per-Household DEK (#95)</span>
+          <!-- Encryption, R2 Isolation & Audit Log -->
+          <section class="card" style="gap:10px;">
+            <span class="card-kicker">Tenant isolation: D1 + R2 + per-household DEK</span>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;">
-              <div style="padding:10px;border-radius:6px;background:rgba(255,255,255,0.03);">
-                <div class="text-muted" style="font-size:11px;">Household DEK (Wrapped)</div>
+              <div class="inset-box">
+                <div class="text-muted" style="font-size:11.5px;">Household DEK (Wrapped)</div>
                 <code>${hh.dekId}</code>
-                <div class="ok" style="font-size:11px;margin-top:3px;">AES-256-GCM + AAD bound</div>
+                <div class="ok" style="font-size:11.5px;margin-top:4px;">AES-256-GCM + AAD bound</div>
               </div>
-              <div style="padding:10px;border-radius:6px;background:rgba(255,255,255,0.03);">
-                <div class="text-muted" style="font-size:11px;">Private R2 Blob Prefix</div>
+              <div class="inset-box">
+                <div class="text-muted" style="font-size:11.5px;">Private R2 Blob Prefix</div>
                 <code>${hh.r2Prefix}*</code>
-                <div class="ok" style="font-size:11px;margin-top:3px;">Encrypted before R2.put()</div>
+                <div class="ok" style="font-size:11.5px;margin-top:4px;">Encrypted before R2.put()</div>
               </div>
             </div>
 
-            <h6 style="margin-top:4px;">Household Audit Log (tap a masked confirmation # to see it append live!)</h6>
+            <h6 style="margin-top:4px;">Household audit log (tap a masked confirmation # to see it append live)</h6>
             ${hh.auditLog.length === 0 ? `<p class="text-muted" style="font-size:12.5px;">No audit events recorded yet.</p>` : `
               <div style="display:grid;gap:6px;max-height:170px;overflow-y:auto;">
                 ${hh.auditLog.map((e) => `
-                  <div style="font-size:12px;padding:6px 8px;border-radius:5px;background:rgba(255,255,255,0.03);display:flex;justify-content:space-between;gap:8px;">
+                  <div class="inset-box" style="font-size:12px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;">
                     <span><code>${esc(e.event)}</code> · <strong>${esc(e.actor)}</strong> — ${esc(e.detail)}</span>
-                    <span class="text-muted" style="white-space:nowrap;">${esc(e.at)}</span>
+                    <span class="text-muted num" style="white-space:nowrap;">${esc(e.at)}</span>
                   </div>
                 `).join("")}
               </div>
             `}
           </section>
 
-          <!-- Private .ics Calendar Subscription Feeds (#89) -->
-          <section class="card" style="border:1px solid var(--color-divider);gap:10px;">
+          <!-- Private .ics Calendar Subscription Feeds -->
+          <section class="card" style="gap:10px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="card-kicker">Private .ics Calendar Feeds (#89)</span>
+              <span class="card-kicker">Private .ics calendar feeds</span>
               <button class="btn btn-sm btn-primary" data-action="createIcsFeed" ${canWrite() ? "" : "disabled"}>+ New Feed URL</button>
             </div>
             <p class="card-body">Subscribe once in Apple Calendar or Google Calendar for automatic IANA-zoned trip sync. Revocable anytime; confirmation #s &amp; costs omitted by default.</p>
             ${hh.icsFeeds.map((f) => `
-              <div style="padding:10px;border-radius:6px;background:rgba(255,255,255,0.03);display:grid;gap:6px;font-size:12.5px;">
+              <div class="inset-box" style="display:grid;gap:6px;font-size:12.5px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                   <strong>${esc(f.scope)}</strong>
                   <span class="tag tag-ok">No PII / No Costs</span>
@@ -1837,18 +2079,18 @@
               </p>
 
               <div style="display:grid;gap:8px;">
-                <h6>Current Collaborators</h6>
+                <h6>Current collaborators</h6>
                 ${trip.collaboratorHouseholds.map((ch) => `
-                  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.04);font-size:13px;">
+                  <div class="inset-box" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:13px;">
                     <div>
                       <strong>${esc(HOUSEHOLDS[ch.householdId].name)}</strong> <span class="tag tag-shared">Entire Household</span>
-                      <div class="text-muted" style="font-size:11.5px;">Dynamic access · effective role = min(household role, ${ch.role})</div>
+                      <div class="text-muted" style="font-size:12px;">Dynamic access · effective role = min(household role, ${ch.role})</div>
                     </div>
                     ${isTripOwnerHh && isOwner() ? `<button class="btn btn-sm btn-danger" data-remove-collab-hh="${ch.householdId}">Revoke</button>` : ""}
                   </div>
                 `).join("")}
                 ${trip.collaboratorUsers.map((cu) => `
-                  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.04);font-size:13px;">
+                  <div class="inset-box" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:13px;">
                     <div>
                       <strong>${esc(cu.name)}</strong> (${esc(cu.email)}) <span class="tag tag-neutral">Individual · ${cu.role}</span>
                     </div>
@@ -1904,10 +2146,10 @@
                 <button class="btn btn-sm btn-ghost" data-close-modal="1">✕</button>
               </div>
               <form id="add-booking-form" style="display:grid;gap:12px;">
-                <div style="padding:12px;border-radius:8px;background:rgba(145,132,217,0.08);border:1px solid var(--color-accent-700);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div class="inset-accent" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
                   <div>
                     <div style="font-size:13px;font-weight:600;">Visibility on this collaborative trip</div>
-                    <div class="text-muted" style="font-size:11.5px;">Defaults to Private to prevent accidental leaks.</div>
+                    <div class="text-muted" style="font-size:12px;">Defaults to Private to prevent accidental leaks.</div>
                   </div>
                   <div class="vis-slider" id="new-bk-vis">
                     <button type="button" class="is-private" data-new-vis="private">${ICON.lock} Private</button>
@@ -1937,7 +2179,7 @@
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                   <div class="field">
-                    <label>Refundability (#87)</label>
+                    <label>Refundability</label>
                     <select class="input" id="nb-refund">
                       <option value="refundable">Refundable</option>
                       <option value="credit_only">Credit only</option>
@@ -1945,12 +2187,12 @@
                     </select>
                   </div>
                   <div class="field">
-                    <label>Free Cancel By (#87)</label>
+                    <label>Free Cancel By</label>
                     <input class="input" id="nb-cancel" type="date" value="2026-12-05" />
                   </div>
                 </div>
                 <div class="field">
-                  <label>Paid With Card (#89 · private to ${esc(hh.name)})</label>
+                  <label>Paid With Card (private to ${esc(hh.name)})</label>
                   <select class="input" id="nb-card">
                     <option value="">None / Cash</option>
                     ${hh.cards.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}
@@ -1971,11 +2213,11 @@
           <div class="dialog-backdrop" data-close-modal="1">
             <div class="dialog" onclick="event.stopPropagation()">
               <div class="dialog-header">
-                <h4 style="margin:0;">Google SSO &amp; Invite-Only Gate Preview (#85)</h4>
+                <h4 style="margin:0;">Google SSO &amp; Invite-Only Gate Preview</h4>
                 <button class="btn btn-sm btn-ghost" data-close-modal="1">✕</button>
               </div>
 
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,0.04);">
+              <div class="inset-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                 <span style="font-size:12.5px;"><code>SIGNUP_MODE</code> env var:</span>
                 <div class="vis-slider">
                   <button type="button" class="${STATE.authSignupMode === "invite_only" ? "is-private" : ""}" data-auth-mode="invite_only">${ICON.lock} invite_only</button>
@@ -2018,10 +2260,10 @@
           `X-WR-CALNAME:Travel HQ — ${hh.name}`,
           ...bks.flatMap((b) => [
             "BEGIN:VEVENT",
-            `UID:${b.id}@travelhq.badgerops.foo`,
+            `UID:${b.id}@app.thetravelhq.app`,
             `SUMMARY:${b.title}`,
             `LOCATION:${b.location}`,
-            `DESCRIPTION:Booked via Travel HQ (confirmation & costs omitted by default)\\nhttps://travelhq.badgerops.foo/trips/trip_maui#days`,
+            `DESCRIPTION:Booked via Travel HQ (confirmation & costs omitted by default)\\nhttps://app.thetravelhq.app/trips/trip_maui#days`,
             "END:VEVENT",
           ]),
           "END:VCALENDAR",
@@ -2034,7 +2276,7 @@
                 <button class="btn btn-sm btn-ghost" data-close-modal="1">✕</button>
               </div>
               <div class="card-meta">URL: <code>${esc(feed?.url || "")}</code></div>
-              <pre style="margin:0;padding:14px;border-radius:8px;background:var(--color-bg);border:1px solid var(--color-divider);font-family:var(--font-mono);font-size:12px;overflow:auto;color:var(--color-neutral-200);">${esc(icsText)}</pre>
+              <pre style="margin:0;padding:14px;border-radius:8px;background:var(--color-surface-2);border:1px solid var(--color-divider);font-family:var(--font-mono);font-size:12px;overflow:auto;color:var(--color-text);">${esc(icsText)}</pre>
               <div class="dialog-actions"><button class="btn btn-primary" data-close-modal="1">Done</button></div>
             </div>
           </div>
@@ -2045,6 +2287,7 @@
 
     /* ── Main Render & Event Wiring ───────────────────────────────────────── */
     function render() {
+      document.documentElement.dataset.theme = STATE.themeId;
       const root = $("#root");
       root.innerHTML = `
         ${renderSimBar()}
@@ -2062,6 +2305,16 @@
     }
 
     function wireEvents() {
+      // Theme switch
+      const themeSel = $("#sim-theme");
+      if (themeSel) {
+        themeSel.onchange = (e) => {
+          STATE.themeId = e.target.value;
+          const t = THEMES.find((x) => x.id === STATE.themeId);
+          showToast(`Switched theme → ${t ? t.label : STATE.themeId} (21 themes sync via D1 in the live app)`);
+        };
+      }
+
       // Persona switch
       const simSel = $("#sim-persona");
       if (simSel) {
@@ -2263,7 +2516,7 @@
         };
       }
       document.querySelectorAll("[data-copy-invite]").forEach((el) => {
-        el.onclick = () => showToast(`Copied invite link: https://travelhq.badgerops.foo/invite/${el.dataset.copyInvite}`);
+        el.onclick = () => showToast(`Copied invite link: https://app.thetravelhq.app/invite#${el.dataset.copyInvite}`);
       });
       document.querySelectorAll("[data-revoke-invite]").forEach((el) => {
         el.onclick = () => {
@@ -2276,7 +2529,7 @@
       if (regenBtn) {
         regenBtn.onclick = () => {
           const hh = currentHousehold();
-          hh.forwardAddress = `h-${Math.random().toString(16).slice(2, 8)}@trips.badgerops.foo`;
+          hh.forwardAddress = `h-${Math.random().toString(16).slice(2, 8)}@in.thetravelhq.app`;
           showToast(`Rotated forward address → ${hh.forwardAddress}`);
         };
       }
@@ -2285,7 +2538,7 @@
         createIcsBtn.onclick = () => {
           const hh = currentHousehold();
           const tok = "tok_" + Math.random().toString(36).slice(2, 10);
-          hh.icsFeeds.unshift({ id: "ics_" + Date.now(), scope: `${currentPersona().name} only`, includeConfirmations: false, url: `https://travelhq.badgerops.foo/api/calendar/${tok}.ics`, createdAt: "2026-11-30" });
+          hh.icsFeeds.unshift({ id: "ics_" + Date.now(), scope: `${currentPersona().name} only`, includeConfirmations: false, url: `https://app.thetravelhq.app/api/calendar/${tok}.ics`, createdAt: "2026-11-30" });
           showToast("Created revocable private .ics feed URL.");
         };
       }

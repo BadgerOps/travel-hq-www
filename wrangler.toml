@@ -4,6 +4,11 @@
 name = "travel-hq-www"
 compatibility_date = "2025-06-01"
 
+routes = [
+  { pattern = "thetravelhq.app", custom_domain = true },
+  { pattern = "www.thetravelhq.app", custom_domain = true },
+]
+
 [assets]
 directory = "public"
 html_handling = "auto-trailing-slash"

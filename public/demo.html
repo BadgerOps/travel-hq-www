@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="aurora-field">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Travel HQ — Interactive Multi-Household Simulator (thetravelhq.app)</title>
   <meta name="theme-color" content="#edf4f5" />
   <style>
-    /* ── Aurora Field Design System Tokens (matching running Travel HQ app) ── */
+    /* ── Aurora Field Light & Dark Design System Tokens (matching Travel HQ app) ── */
     :root,
-    :root[data-theme="aurora-field"] {
+    :root[data-theme="light"] {
       color-scheme: light;
       --color-bg: #edf4f5;
       --color-surface: #f8fcfc;
@@ -78,143 +78,57 @@
       --shadow-lg: 0 0 0 1px rgba(11, 30, 22, 0.14), 0 20px 48px rgba(11, 30, 22, 0.18);
     }
 
-    :root[data-theme="kelp-forest"] {
+    :root[data-theme="dark"] {
       color-scheme: dark;
-      --color-bg: #0c1718;
-      --color-surface: #132325;
-      --color-surface-2: #1a2f32;
-      --color-text: #e6f2ef;
-      --color-accent: #7ec2a4;
-      --color-accent-2: #6ca8b8;
-      --color-divider: rgba(230, 242, 239, 0.14);
-      --color-neutral-100: #eef7f5;
-      --color-neutral-200: #d5e7e3;
-      --color-neutral-300: #b7d2cc;
-      --color-neutral-400: #93b3ac;
-      --color-neutral-500: #72928b;
-      --color-neutral-600: #53706a;
-      --color-neutral-700: #37504b;
-      --color-neutral-800: #223738;
-      --color-neutral-900: #162628;
-      --color-accent-100: #eefaf4;
-      --color-accent-200: #cbeedb;
-      --color-accent-300: #9edbbc;
-      --color-accent-400: #7ec2a4;
-      --color-accent-500: #5ea084;
-      --color-accent-600: #457d66;
-      --color-accent-700: #305b4a;
-      --color-accent-800: #203f34;
-      --color-accent-900: #152b24;
+      --color-bg: #08130e;
+      --color-surface: #10221a;
+      --color-surface-2: #172f24;
+      --color-text: #ebf4ef;
+      --color-accent: #9ac69d;
+      --color-accent-2: #89addb;
+      --color-divider: rgba(235, 244, 239, 0.14);
+
+      --color-neutral-100: #ebf4ef;
+      --color-neutral-200: #d1e3da;
+      --color-neutral-300: #b2ccc0;
+      --color-neutral-400: #8eab9e;
+      --color-neutral-500: #6d8b7d;
+      --color-neutral-600: #4f6b5f;
+      --color-neutral-700: #354d42;
+      --color-neutral-800: #1f332a;
+      --color-neutral-900: #12211a;
+
+      --color-accent-100: #eef8ef;
+      --color-accent-200: #cde4d0;
+      --color-accent-300: #b2d4b5;
+      --color-accent-400: #9ac69d;
+      --color-accent-500: #78a87c;
+      --color-accent-600: #558559;
+      --color-accent-700: #38613d;
+      --color-accent-800: #224029;
+      --color-accent-900: #13281a;
+
       --color-warn: #e0b978;
       --color-warn-bg: rgba(224, 185, 120, 0.14);
       --color-danger: #eb8f8f;
       --color-danger-bg: rgba(235, 143, 143, 0.14);
       --color-ok: #7ed4a4;
       --color-ok-bg: rgba(126, 212, 164, 0.14);
-      --color-shared: #8bc2f0;
-      --color-shared-bg: rgba(139, 194, 240, 0.15);
-      --btn-primary-bg: #265947;
-      --btn-primary-hover: #306e58;
-      --btn-primary-text: #eefaf4;
-      --hero-bg: linear-gradient(150deg, rgba(61, 130, 122, 0.36) 0%, rgba(23, 52, 54, 0.72) 58%, #0c1718 100%);
-      --hero-border: rgba(126, 194, 164, 0.28);
-      --packet-bg: #112022;
-      --toast-bg: #1d3a35;
-      --toast-text: #eefaf4;
-      --shadow-md: 0 0 0 1px #37504b, 0 8px 24px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 0 0 1px #53706a, 0 20px 48px rgba(0, 0, 0, 0.6);
-    }
+      --color-shared: #89addb;
+      --color-shared-bg: rgba(137, 173, 219, 0.16);
 
-    :root[data-theme="fuji-morning"] {
-      color-scheme: light;
-      --color-bg: #f6f2ef;
-      --color-surface: #fdfbfa;
-      --color-surface-2: #ece5e1;
-      --color-text: #221c21;
-      --color-accent: #534c75;
-      --color-accent-2: #a4574e;
-      --color-divider: rgba(34, 28, 33, 0.12);
-      --color-neutral-100: #221c21;
-      --color-neutral-200: #393138;
-      --color-neutral-300: #514750;
-      --color-neutral-400: #6e636d;
-      --color-neutral-500: #877b86;
-      --color-neutral-600: #a59aa4;
-      --color-neutral-700: #c7bec6;
-      --color-neutral-800: #dfd8dc;
-      --color-neutral-900: #eee8eb;
-      --color-accent-100: #2a2442;
-      --color-accent-200: #3f3860;
-      --color-accent-300: #534c75;
-      --color-accent-400: #6c6492;
-      --color-accent-500: #867ea9;
-      --color-accent-600: #a39cc0;
-      --color-accent-700: #c2bdd6;
-      --color-accent-800: #dedbe9;
-      --color-accent-900: #efedf5;
-      --color-warn: #945d18;
-      --color-warn-bg: rgba(180, 118, 28, 0.12);
-      --color-danger: #b53a3a;
-      --color-danger-bg: rgba(181, 58, 58, 0.10);
-      --color-ok: #256c47;
-      --color-ok-bg: rgba(37, 108, 71, 0.11);
-      --color-shared: #3a5d99;
-      --color-shared-bg: rgba(58, 93, 153, 0.11);
-      --btn-primary-bg: #534c75;
-      --btn-primary-hover: #3f3860;
-      --btn-primary-text: #fdfbfa;
-      --hero-bg: linear-gradient(155deg, rgba(235, 198, 186, 0.52) 0%, rgba(185, 179, 211, 0.42) 55%, rgba(246, 242, 239, 0.96) 100%);
-      --hero-border: rgba(83, 76, 117, 0.22);
-      --packet-bg: #ffffff;
-      --toast-bg: #2a2442;
-      --toast-text: #fdfbfa;
-    }
+      --btn-primary-bg: #235c3d;
+      --btn-primary-hover: #2d724c;
+      --btn-primary-text: #edf8f2;
+      --hero-bg: linear-gradient(155deg, rgba(27, 61, 59, 0.92) 0%, rgba(21, 52, 39, 0.92) 54%, #0a1a13 100%);
+      --hero-border: rgba(154, 198, 157, 0.24);
+      --packet-bg: #10221a;
+      --toast-bg: #183628;
+      --toast-text: #edf8f2;
 
-    :root[data-theme="nocturne"] {
-      color-scheme: dark;
-      --color-bg: #161826;
-      --color-surface: #232532;
-      --color-surface-2: #2a2d3d;
-      --color-text: #e9e9ed;
-      --color-accent: #9184d9;
-      --color-accent-2: #a7a1db;
-      --color-divider: rgba(233, 233, 237, 0.15);
-      --color-neutral-100: #f3f5fe;
-      --color-neutral-200: #e4e7f5;
-      --color-neutral-300: #cfd3e5;
-      --color-neutral-400: #b2b6ca;
-      --color-neutral-500: #9397ab;
-      --color-neutral-600: #75798c;
-      --color-neutral-700: #595d6c;
-      --color-neutral-800: #3f424d;
-      --color-neutral-900: #292b31;
-      --color-accent-100: #f5f4ff;
-      --color-accent-200: #e7e5fe;
-      --color-accent-300: #d2cefd;
-      --color-accent-400: #b5abfc;
-      --color-accent-500: #968ae0;
-      --color-accent-600: #796cbf;
-      --color-accent-700: #5d5294;
-      --color-accent-800: #423a6a;
-      --color-accent-900: #2b2741;
-      --color-warn: #d9b98a;
-      --color-warn-bg: rgba(217, 185, 138, 0.12);
-      --color-danger: #e58a8a;
-      --color-danger-bg: rgba(229, 138, 138, 0.12);
-      --color-ok: #88cfa6;
-      --color-ok-bg: rgba(136, 207, 166, 0.12);
-      --color-shared: #8eb8ff;
-      --color-shared-bg: rgba(142, 184, 255, 0.14);
-      --btn-primary-bg: #5d5294;
-      --btn-primary-hover: #6e62ac;
-      --btn-primary-text: #f5f4ff;
-      --hero-bg: linear-gradient(135deg, #262a60 0%, #1a1c33 58%, #161826 100%);
-      --hero-border: #423a6a;
-      --packet-bg: #1b1e2e;
-      --toast-bg: #2b2741;
-      --toast-text: #f5f4ff;
-      --shadow-md: 0 0 0 1px #595d6c, 0 8px 24px rgba(0, 0, 0, 0.55);
-      --shadow-lg: 0 0 0 1px #9397ab, 0 16px 40px rgba(0, 0, 0, 0.65);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 0 0 1px rgba(154, 198, 157, 0.22), 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 0 0 1px rgba(154, 198, 157, 0.28), 0 20px 48px rgba(0, 0, 0, 0.6);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -507,6 +421,9 @@
       background-image: url("data:image/svg+xml,%3Csvg width='13' height='13' viewBox='0 0 13 13' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='2' y='2' width='9' height='9' rx='2.4' fill='none' stroke='%230b2016' stroke-opacity='0.065' stroke-width='1'/%3E%3Ccircle cx='6.5' cy='6.5' r='1.1' fill='%23ffffff' fill-opacity='0.18'/%3E%3C/svg%3E");
       background-size: 13px 13px;
     }
+    :root[data-theme="dark"] .hero-active::before {
+      background-image: url("data:image/svg+xml,%3Csvg width='13' height='13' viewBox='0 0 13 13' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='2' y='2' width='9' height='9' rx='2.4' fill='none' stroke='%239ac69d' stroke-opacity='0.11' stroke-width='1'/%3E%3Ccircle cx='6.5' cy='6.5' r='1.1' fill='%2389addb' fill-opacity='0.14'/%3E%3C/svg%3E");
+    }
     .hero-active > * { position: relative; z-index: 1; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
@@ -551,6 +468,9 @@
       background: var(--color-shared);
       color: #ffffff;
       font-weight: 600;
+    }
+    :root[data-theme="dark"] .vis-slider button.is-shared {
+      color: #08130e;
     }
     .vis-slider.readonly { opacity: 0.72; }
     .vis-slider.readonly button { cursor: default; }
@@ -827,15 +747,16 @@
       { id: "p_maya", userId: "u_maya", name: "Maya Chen", email: "maya.chen@example.com", initials: "MC", color: "#3d6b56", households: ["hh_chen", "hh_ski"], defaultHousehold: "hh_chen" },
     ];
 
-    const THEMES = [
-      { id: "aurora-field", label: "Aurora Field (Light)" },
-      { id: "fuji-morning", label: "Fuji Morning (Light)" },
-      { id: "kelp-forest", label: "Kelp Forest (Dark)" },
-      { id: "nocturne", label: "Nocturne (Dark)" },
-    ];
+    const initialTheme = (() => {
+      try {
+        return localStorage.getItem("travelhq.www.theme") === "dark" ? "dark" : "light";
+      } catch (e) {
+        return "light";
+      }
+    })();
 
     const STATE = {
-      themeId: "aurora-field",
+      themeId: initialTheme,
       personaId: "p_sol",
       activeHouseholdId: "hh_roberts",
       route: "trip",          // 'today' | 'trip' | 'cards' | 'settings'
@@ -1260,12 +1181,10 @@
               }).join("")}
             </select>
           </label>
-          <label style="display:inline-flex;align-items:center;gap:6px;">
-            <span class="text-muted">Theme:</span>
-            <select class="sim-select" id="sim-theme" aria-label="Simulator theme">
-              ${THEMES.map((t) => `<option value="${t.id}" ${t.id === STATE.themeId ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
-            </select>
-          </label>
+          <div class="vis-slider" role="group" aria-label="Appearance mode">
+            <button type="button" class="${STATE.themeId === "light" ? "is-private" : ""}" data-set-theme="light">Light</button>
+            <button type="button" class="${STATE.themeId === "dark" ? "is-private" : ""}" data-set-theme="dark">Dark</button>
+          </div>
           <span class="sim-pill" title="Active encryption key & R2 isolation prefix">${ICON.shield} ${hh.dekId} · ${hh.r2Prefix}</span>
           <div class="sim-actions">
             <button class="btn btn-sm btn-secondary" data-action="openAuthDemo">Google SSO &amp; Invite Gate</button>
@@ -2288,6 +2207,9 @@
     /* ── Main Render & Event Wiring ───────────────────────────────────────── */
     function render() {
       document.documentElement.dataset.theme = STATE.themeId;
+      document.documentElement.style.colorScheme = STATE.themeId;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = STATE.themeId === "dark" ? "#08130e" : "#edf4f5";
       const root = $("#root");
       root.innerHTML = `
         ${renderSimBar()}
@@ -2305,15 +2227,16 @@
     }
 
     function wireEvents() {
-      // Theme switch
-      const themeSel = $("#sim-theme");
-      if (themeSel) {
-        themeSel.onchange = (e) => {
-          STATE.themeId = e.target.value;
-          const t = THEMES.find((x) => x.id === STATE.themeId);
-          showToast(`Switched theme → ${t ? t.label : STATE.themeId} (21 themes sync via D1 in the live app)`);
+      // Light / Dark toggle (shared with thetravelhq.app)
+      document.querySelectorAll("[data-set-theme]").forEach((el) => {
+        el.onclick = () => {
+          const next = el.dataset.setTheme === "dark" ? "dark" : "light";
+          if (STATE.themeId === next) return;
+          STATE.themeId = next;
+          try { localStorage.setItem("travelhq.www.theme", next); } catch (e) {}
+          showToast(`Switched to Aurora Field ${next === "dark" ? "Dark" : "Light"} mode.`);
         };
-      }
+      });
 
       // Persona switch
       const simSel = $("#sim-persona");

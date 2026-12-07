@@ -217,7 +217,8 @@ code {
   text-decoration: none;
   transition: color 150ms var(--ease-out);
 }
-.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .nav-cta {
   display: flex;
   align-items: center;
@@ -652,9 +653,211 @@ h2 {
 }
 .footer-links a:hover { color: var(--ink); }
 
+/* ── Pricing Page ───────────────────────────────────────────────────────── */
+.pricing-hero {
+  padding: 56px 0 64px;
+}
+.pricing-eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.pricing-section {
+  padding-top: 56px;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.pricing-card--featured {
+  border: 2px solid var(--accent);
+  box-shadow: 0 14px 36px rgba(11, 29, 22, 0.08);
+}
+:root[data-theme="dark"] .pricing-card--featured {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+.pricing-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pricing-tier-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.pricing-tier-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.pricing-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--ink-soft);
+}
+.pricing-pill--accent {
+  border-color: var(--code-border);
+  background: var(--code-bg);
+  color: var(--accent);
+}
+.pricing-price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pricing-amount {
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.pricing-cadence {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.pricing-cta {
+  width: 100%;
+  justify-content: center;
+}
+.pricing-includes-note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.pricing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.pricing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pricing-check {
+  color: var(--accent);
+  font-weight: 700;
+  flex: none;
+}
+
+.pricing-roadmap {
+  margin-top: 24px;
+  padding: 24px 28px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.pricing-roadmap-copy {
+  max-width: 680px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.pricing-roadmap-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink);
+}
+.pricing-roadmap-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.pricing-roadmap-meta {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.pricing-roadmap-meta strong {
+  color: var(--ink);
+}
+
+.compare-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.compare-table th,
+.compare-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.compare-table thead th {
+  background: var(--bg-elev);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.compare-table tbody th {
+  font-weight: 500;
+  color: var(--ink);
+}
+.compare-table tbody td {
+  color: var(--ink-soft);
+}
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.compare-muted {
+  color: var(--ink-muted);
+}
+
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 960px) {
   .strip-grid, .ingest-flow { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
   .feature-row, .feature-row.reverse { grid-template-columns: 1fr; gap: 24px; }
   .feature-row.reverse .feature-copy,
   .feature-row.reverse .feature-media { order: unset; }

@@ -5,6 +5,7 @@ Static marketing site and interactive product showcase for **[Travel HQ](https:/
 ## Structure
 
 - `public/index.html` — Landing page with interactive animated GIF walkthrough tabs
+- `public/pricing.html` — Free Starter vs. Family Pro ($39/year per household) pricing page
 - `public/styles.css` — Aurora Field (`#89addb → #9ac69d → #477e48 → #0e251a → #050707`) editorial stylesheet
 - `public/demo.html` — Standalone interactive multi-household Travel HQ simulator
 - `public/assets/` — Live animated GIF walkthroughs captured from the running Travel HQ app

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Travel HQ (thetravelhq.app)</title>
+  <meta
+    name="description"
+    content="Simple household pricing for Travel HQ. Start free with 1 active trip and unlimited shared invitations, or upgrade to Family Pro for $39/year per household."
+  />
+  <meta property="og:title" content="Pricing — Travel HQ" />
+  <meta property="og:description" content="One $39/year plan covers your entire household — unlimited trips, automatic email imports, Free-Cancellation Radar, Trip Check, push digests, and multi-household hosting." />
+  <meta property="og:image" content="./assets/hero-overview.png" />
+  <meta name="theme-color" content="#edf4f5" />
+  <script>
+    try {
+      var saved = localStorage.getItem("travelhq.www.theme");
+      var mode = saved === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = mode;
+      document.documentElement.style.colorScheme = mode;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = mode === "dark" ? "#08130e" : "#edf4f5";
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────────────────── -->
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13" />
+            <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+        </span>
+        <span>thetravelhq.app</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./#sharing">Households</a>
+        <a href="./#decisions">Decisions</a>
+        <a href="./#radar">Linter &amp; Bookings</a>
+        <a href="./#security">Security</a>
+        <a href="./pricing.html" aria-current="page">Pricing</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="./demo.html">Interactive Demo</a>
+        <a class="btn btn-primary btn-sm" href="https://app.thetravelhq.app">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Pricing Hero ───────────────────────────────────────────────────── -->
+  <section class="hero pricing-hero led-textured" id="top">
+    <div class="container">
+      <div class="hero-top">
+        <div class="pricing-eyebrow">Simple household pricing</div>
+        <h1>One plan covers your whole family.</h1>
+        <p class="hero-sub">
+          Start free with your first trip and unlimited shared invitations — no credit card required.
+          Upgrade to <strong>Family Pro</strong> when you want automatic email forwarding, cancellation
+          countdowns, and unlimited trips. Zero ads, zero data selling.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Plan Cards ─────────────────────────────────────────────────────── -->
+  <main>
+    <section class="section pricing-section">
+      <div class="container">
+        <div class="pricing-grid">
+          <!-- Free Starter -->
+          <article class="pricing-card">
+            <div class="pricing-card-head">
+              <div>
+                <div class="pricing-tier-name">Free Starter</div>
+                <p class="pricing-tier-sub">Great for trying Travel HQ or joining a family reunion.</p>
+              </div>
+              <span class="pricing-pill">Free forever</span>
+            </div>
+
+            <div class="pricing-price-block">
+              <span class="pricing-amount">$0</span>
+              <span class="pricing-cadence">per household · no credit card upfront</span>
+            </div>
+
+            <a class="btn btn-ghost pricing-cta" href="https://app.thetravelhq.app">
+              Start free →
+            </a>
+
+            <ul class="pricing-list">
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>Unlimited collaboration</strong> on trips shared with your household</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>1 active household trip</strong> at a time (unlimited completed trips)</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span>Family roster with encrypted passports, Known Traveler &amp; redress numbers</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span>Timezone-aware day-by-day itinerary, checklists &amp; cost totals</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span>Offline-ready printable <strong>Travel Packet</strong> (document numbers masked by default)</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span>Dedicated per-household encryption keys &amp; activity audit log</span></li>
+            </ul>
+          </article>
+
+          <!-- Family Pro -->
+          <article class="pricing-card pricing-card--featured">
+            <div class="pricing-card-head">
+              <div>
+                <div class="pricing-tier-name">Family Pro</div>
+                <p class="pricing-tier-sub">Everything your household needs to travel calmly all year.</p>
+              </div>
+              <span class="pricing-pill pricing-pill--accent">Most popular</span>
+            </div>
+
+            <div class="pricing-price-block">
+              <span class="pricing-amount">$39</span>
+              <span class="pricing-cadence">/ year per household · ~$3.25/mo · covers your entire family</span>
+            </div>
+
+            <a class="btn btn-primary pricing-cta" href="https://app.thetravelhq.app/settings#billing">
+              Upgrade to Family Pro →
+            </a>
+
+            <p class="pricing-includes-note">Everything in Free Starter, plus:</p>
+            <ul class="pricing-list">
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>Unlimited active family trips</strong> across the whole household</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>Personal <code>@thetravelhq.app</code> forwarding address</strong> + AI &amp; PDF booking imports (200/mo included, or bring your own Anthropic key uncapped)</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>Free-Cancellation Radar</strong> — 14-day refund cutoffs &amp; one-click 48h reminders</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>Trip Check Linter</strong> — catches uncovered hotel nights, double-booked travelers, tight connections &amp; expiring passports</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>Morning push digests, pre-event reminders</strong> &amp; private <code>.ics</code> calendar feeds</span></li>
+              <li><span class="pricing-check" aria-hidden="true">✓</span><span><strong>Host multi-household trips &amp; Decision Boards</strong> (invited families always join free)</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Coming Soon Callout -->
+        <div class="pricing-roadmap" aria-labelledby="coming-soon-heading">
+          <div class="pricing-roadmap-copy">
+            <span class="pricing-pill pricing-pill--accent">Coming soon</span>
+            <h3 id="coming-soon-heading">Cards &amp; Points Optimizer</h3>
+            <p>
+              We're launching Travel HQ focused on effortless family trip planning first. Next up:
+              credit card perk &amp; expiring statement credit tracking, points &amp; cents-per-point
+              Decision Board math, smart “which card should I use?” suggestions, and card-linked
+              travel protections on your printable Travel Packet.
+            </p>
+          </div>
+          <div class="pricing-roadmap-meta">
+            <strong>Founding families keep their rate</strong>
+            <span>Join Family Pro at $39/year while we launch for families.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Comparison Table ───────────────────────────────────────────────── -->
+    <section class="arch-band" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Compare plans</div>
+          <h2 id="compare-heading">Everything included, at a glance.</h2>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Free Starter</th>
+                <th scope="col">Family Pro ($39/yr)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Household members included</th>
+                <td>Whole household</td>
+                <td>Whole household</td>
+              </tr>
+              <tr>
+                <th scope="row">Join &amp; collaborate on trips shared with you</th>
+                <td>Unlimited</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <th scope="row">Active trips you host</th>
+                <td>1 active trip</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <th scope="row">Encrypted passports, KTNs &amp; audit log</th>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Printable offline Travel Packet</th>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Personal <code>@thetravelhq.app</code> email forwarding &amp; AI/PDF import</th>
+                <td class="compare-muted">—</td>
+                <td>Included (200/mo or BYO key)</td>
+              </tr>
+              <tr>
+                <th scope="row">Free-Cancellation Radar &amp; 48h reminders</th>
+                <td class="compare-muted">—</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Trip Check Linter (conflicts, gaps &amp; passports)</th>
+                <td class="compare-muted">—</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Web Push daily digests &amp; flight reminders</th>
+                <td class="compare-muted">—</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Private calendar (<code>.ics</code>) feeds</th>
+                <td class="compare-muted">—</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Host multi-household trips &amp; Decision Boards</th>
+                <td class="compare-muted">—</td>
+                <td>Included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ────────────────────────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Questions</div>
+          <h2 id="faq-heading">Frequently asked questions.</h2>
+        </div>
+
+        <div class="security-grid">
+          <div class="sec-card">
+            <h4>Does everyone in my family need a separate subscription?</h4>
+            <p>
+              No. One <strong>$39/year</strong> Family Pro subscription covers your entire household —
+              partners, kids, and trip guests — with separate logins and role-based permissions.
+            </p>
+          </div>
+          <div class="sec-card">
+            <h4>Do friends or grandparents need Pro to join our shared trip?</h4>
+            <p>
+              Never. When a Family Pro household shares a trip with another household, the invited
+              household joins for free — with their own Private ↔ Shared bookings and Decision Board votes.
+            </p>
+          </div>
+          <div class="sec-card">
+            <h4>What happens if we cancel Family Pro?</h4>
+            <p>
+              You keep Family Pro through the end of your paid year, and none of your trips, bookings,
+              or encrypted travel documents are ever deleted. Afterward your household simply returns to
+              Free Starter.
+            </p>
+          </div>
+          <div class="sec-card">
+            <h4>Why pay at all instead of an ad-supported travel app?</h4>
+            <p>
+              Your itineraries, flight times, and travel documents shouldn't be monetized with affiliate
+              upsells or data brokers. A modest annual fee funds dedicated encryption, Cloudflare hosting,
+              and AI email extraction with zero ads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Final CTA ──────────────────────────────────────────────────────── -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card led-textured">
+          <div class="cta-scrim">
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px;">Start free · Upgrade anytime</div>
+              <h2>Ready to plan your next family trip?</h2>
+              <p>
+                Try the interactive simulator right in your browser, start a Free Starter household at
+                <strong>app.thetravelhq.app</strong>, or email
+                <a href="mailto:hello@thetravelhq.app" style="color:inherit;text-decoration:underline;">hello@thetravelhq.app</a>
+                with any questions.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-light" href="./demo.html">Try Interactive Demo</a>
+              <a class="btn btn-light-ghost" href="https://app.thetravelhq.app">Open Travel HQ →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>thetravelhq.app</strong> · Built on Cloudflare Workers, D1, R2 &amp; React.
+      </div>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./demo.html">Interactive Simulator</a>
+        <a href="https://app.thetravelhq.app">Sign in</a>
+        <a href="mailto:hello@thetravelhq.app">hello@thetravelhq.app</a>
+        <a href="https://github.com/BadgerOps/travel-hq" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("theme-toggle");
+    function syncToggleLabel(mode) {
+      if (!toggleBtn) return;
+      const next = mode === "dark" ? "light" : "dark";
+      const label = "Switch to " + next + " mode";
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
+    }
+    syncToggleLabel(document.documentElement.dataset.theme || "light");
+
+    toggleBtn?.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      document.documentElement.style.colorScheme = next;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = next === "dark" ? "#08130e" : "#edf4f5";
+      try { localStorage.setItem("travelhq.www.theme", next); } catch (e) {}
+      syncToggleLabel(next);
+    });
+  </script>
+</body>
+</html>

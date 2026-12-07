@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel HQ — Private Family &amp; Group Travel Planning (thetravelhq.app)</title>
+  <meta
+    name="description"
+    content="Plan trips together across households while keeping your credit cards, costs, passports, and surprises strictly private. Built on Cloudflare Workers, D1, and envelope-encrypted R2."
+  />
+  <meta property="og:title" content="Travel HQ — Private Family & Group Travel Planning" />
+  <meta property="og:description" content="Multi-household trip planning with Private↔Shared bookings, Decision Boards, Cancellation Radar, Credit Card Protections, and synced Light & Dark modes." />
+  <meta property="og:image" content="./assets/hero-overview.png" />
+  <meta name="theme-color" content="#edf4f5" />
+  <script>
+    try {
+      var saved = localStorage.getItem("travelhq.www.theme");
+      var mode = saved === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = mode;
+      document.documentElement.style.colorScheme = mode;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = mode === "dark" ? "#08130e" : "#edf4f5";
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────────────────── -->
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13" />
+            <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+        </span>
+        <span>thetravelhq.app</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#sharing">Households</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#radar">Linter &amp; Bookings</a>
+        <a href="#cards">Cards &amp; Modes</a>
+        <a href="#security">Security</a>
+        <a href="./pricing.html">Pricing</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="./demo.html">Interactive Demo</a>
+        <a class="btn btn-primary btn-sm" href="https://app.thetravelhq.app">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero (Aurora Field · One Expressive Surface) ───────────────────── -->
+  <section class="hero led-textured" id="top">
+    <div class="container">
+      <div class="hero-top">
+        <h1>
+          Plan trips together.<br />
+          Keep your cards, costs &amp; surprises private.
+        </h1>
+        <p class="hero-sub">
+          Travel HQ brings flights, stays, credit card credits, free-cancellation cutoffs, and pre-booking votes
+          into one calm workspace — where separate households collaborate on shared trips without exposing
+          each other’s private bookings, passports, or wallets.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./demo.html">Launch Interactive Simulator →</a>
+          <a class="btn btn-ghost" href="#sharing">Watch walkthroughs</a>
+        </div>
+      </div>
+
+      <!-- Hero Framed Product Showcase (Quiet Chrome Around Live App Capture) -->
+      <div class="hero-frame-shell">
+        <div class="browser-window">
+          <div class="browser-bar">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="browser-url" id="hero-url">app.thetravelhq.app/</div>
+            <div class="hero-demo-tabs" role="tablist" aria-label="Product previews">
+              <button type="button" class="hero-tab" role="tab" aria-selected="true" data-preview="private-shared">Today &amp; Households</button>
+              <button type="button" class="hero-tab" role="tab" aria-selected="false" data-preview="decisions">Decision Board</button>
+              <button type="button" class="hero-tab" role="tab" aria-selected="false" data-preview="radar">Linter &amp; Booking</button>
+              <button type="button" class="hero-tab" role="tab" aria-selected="false" data-preview="cards">Packet, Dark Mode &amp; Cards</button>
+            </div>
+          </div>
+          <div class="browser-viewport">
+            <img
+              id="hero-stage-img"
+              class="walkthrough-zoomable"
+              src="./assets/demo-private-shared.gif"
+              alt="Screen recording of Travel HQ in Aurora Field showing Today hero, household switcher, and Maui trip overview"
+              title="Click to view fullscreen"
+            />
+          </div>
+          <div class="viewport-caption">
+            <span id="hero-stage-caption">
+              Start on <strong>Today</strong> with your active itinerary, switch households in one click, and dive straight into shared or private bookings.
+            </span>
+            <div class="viewport-caption-actions">
+              <span class="caption-meta">Aurora Field · 1280×800</span>
+              <button type="button" class="btn-expand" id="hero-fullscreen-btn" aria-label="View current walkthrough fullscreen">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                Fullscreen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Core Pillars Strip ─────────────────────────────────────────────── -->
+  <section class="strip" aria-label="Core capabilities">
+    <div class="container">
+      <div class="strip-grid">
+        <div class="strip-item">
+          <div class="strip-kicker">01 · Multi-household</div>
+          <div class="strip-title">Private ↔ Shared Slider</div>
+          <p class="strip-desc">Default-private bookings with independent opt-ins for cost and confirmation codes.</p>
+        </div>
+        <div class="strip-item">
+          <div class="strip-kicker">02 · Credit cards</div>
+          <div class="strip-title">Perks, Credits &amp; Protections</div>
+          <p class="strip-desc">Smart card picker, net cost after unused credits, CDW &amp; trip-delay hotlines — zero card numbers stored.</p>
+        </div>
+        <div class="strip-item">
+          <div class="strip-kicker">03 · Deadlines &amp; gaps</div>
+          <div class="strip-title">Cancel Radar &amp; Trip Linter</div>
+          <p class="strip-desc">14-day cancellation countdowns, 48h checklist reminders, and automatic itinerary sanity checks.</p>
+        </div>
+        <div class="strip-item">
+          <div class="strip-kicker">04 · Isolated &amp; yours</div>
+          <div class="strip-title">Per-Tenant Keys &amp; Light/Dark</div>
+          <p class="strip-desc">Dedicated wrapped DEKs, encrypted R2 blobs, private forwarding addresses, and synced Light &amp; Dark modes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Feature Walkthroughs ───────────────────────────────────────────── -->
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Walkthroughs</div>
+          <h2>Built for how families and friend groups actually travel.</h2>
+          <p class="section-lead">
+            Every walkthrough below is captured directly from the running Travel HQ app in <strong>Aurora Field</strong> —
+            backed by per-household encryption and mechanically enforced tenant isolation. Click any walkthrough or hit
+            <strong>Fullscreen</strong> to inspect it up close.
+          </p>
+          <div style="margin-top: 16px;">
+            <button type="button" class="btn btn-ghost btn-sm" data-lightbox-key="private-shared">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              Launch Fullscreen Walkthroughs
+            </button>
+          </div>
+        </div>
+
+        <div class="feature-stack">
+          <!-- Feature 1: Multi-Household & Today -->
+          <article class="feature-row" id="sharing">
+            <div class="feature-copy">
+              <div class="feature-num">01 · Multi-household collaboration</div>
+              <h3>Share the reunion, not your credit card statement.</h3>
+              <p>
+                Switch cleanly between households or invite another family onto a shared trip. Every new booking
+                defaults to <strong>Private · Only your household</strong> so surprise dinners, side excursions, or
+                upgrades never leak by accident.
+              </p>
+              <ul class="feature-bullets">
+                <li><span class="bullet-dot"></span><span><strong>One-click Private ↔ Shared slider</strong> right on each booking card and decision option.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Granular sub-toggles:</strong> share flight times without exposing ticket price or confirmation #.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Per-trip cryptographic keys:</strong> shared confirmations re-seal under a dedicated <code>trip_key</code> and re-lock under your household key the instant you unshare.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Instant revocation:</strong> remove a member from a household and their shared trip access disappears immediately.</span></li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="media-frame">
+                <div class="media-inner">
+                  <img
+                    src="./assets/demo-private-shared.gif"
+                    class="walkthrough-zoomable"
+                    data-lightbox-key="private-shared"
+                    loading="lazy"
+                    alt="Walkthrough of Today view, Household Switcher, and Maui Trip Overview in Aurora Field"
+                    title="Click to view fullscreen"
+                  />
+                  <div class="media-footer">
+                    <span>Today hero → household switcher → Maui itinerary</span>
+                    <button type="button" class="btn-expand" data-lightbox-key="private-shared" aria-label="View Today and Households walkthrough fullscreen">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      Fullscreen
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 2: Pre-Booking Decision Board -->
+          <article class="feature-row reverse" id="decisions">
+            <div class="feature-copy">
+              <div class="feature-num">02 · Pre-booking Decision Board</div>
+              <h3>Compare hotels and flights without polluting the itinerary.</h3>
+              <p>
+                Stop pasting links into group chats. Stage candidate stays, flights, or rental cars side by side,
+                vote as a group, and see each option’s true net price and cents-per-point (CPP) after your household’s
+                unspent card credits.
+              </p>
+              <ul class="feature-bullets">
+                <li><span class="bullet-dot"></span><span><strong>Private credit math:</strong> calculates net cash &amp; CPP using only <em>your</em> household’s unspent statement credits.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Group voting:</strong> tactile <em>Top pick</em>, <em>Yes</em>, and <em>Pass</em> buttons with inline notes keep everyone aligned.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Atomic promotion:</strong> choosing a winner promotes it straight into the itinerary, archives runner-ups, and clears the Trip Linter’s lodging gap.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Isolated cost rollups:</strong> the Costs tab strictly separates <em>Your household costs</em> from opted-in <em>Shared trip costs</em>.</span></li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="media-frame">
+                <div class="media-inner">
+                  <img
+                    src="./assets/demo-decisions-cards.gif"
+                    class="walkthrough-zoomable"
+                    data-lightbox-key="decisions"
+                    loading="lazy"
+                    alt="Walkthrough of the Pre-Booking Decision Board voting and option creation in Aurora Field"
+                    title="Click to view fullscreen"
+                  />
+                  <div class="media-footer">
+                    <span>Side-by-side comparison, voting &amp; add-option form</span>
+                    <button type="button" class="btn-expand" data-lightbox-key="decisions" aria-label="View Decision Board walkthrough fullscreen">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      Fullscreen
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 3: Trip Linter & Structured Booking Dialog -->
+          <article class="feature-row" id="radar">
+            <div class="feature-copy">
+              <div class="feature-num">03 · Trip Linter &amp; Cancellation Radar</div>
+              <h3>Catch every refund cutoff, lodging gap, and expiring passport early.</h3>
+              <p>
+                Book flexible backup rates with confidence. Travel HQ reads cancellation policies conservatively from
+                forwarded emails and PDFs, surfaces urgent cutoffs on Today, and lints every trip automatically.
+              </p>
+              <ul class="feature-bullets">
+                <li><span class="bullet-dot"></span><span><strong>Automatic Trip Linter:</strong> flags uncovered lodging nights, rental pickups before flights land, missing return travelers, and passports expiring within six months.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>14-day Cancellation Radar:</strong> urgency badges with one-click <strong>+ Add 48h checklist reminder</strong> deduplicated atomically on the server.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Clean structured entry:</strong> one adaptive dialog for flights, stays, cars, and activities with IANA timezones and explicit refundability rules.</span></li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="media-frame">
+                <div class="media-inner">
+                  <img
+                    src="./assets/demo-radar-linter.gif"
+                    class="walkthrough-zoomable"
+                    data-lightbox-key="radar"
+                    loading="lazy"
+                    alt="Walkthrough of Trip Linter warnings and the adaptive Add Booking dialog in Aurora Field"
+                    title="Click to view fullscreen"
+                  />
+                  <div class="media-footer">
+                    <span>Trip Linter gaps → adaptive Add Booking &amp; Cancellation rules</span>
+                    <button type="button" class="btn-expand" data-lightbox-key="radar" aria-label="View Trip Linter and Bookings walkthrough fullscreen">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      Fullscreen
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 4: Cards, Travel Packet & Synced Light/Dark Mode -->
+          <article class="feature-row reverse" id="cards">
+            <div class="feature-copy">
+              <div class="feature-num">04 · Cards, Travel Packet &amp; Light / Dark mode</div>
+              <h3>Know which card covers the rental — day or night.</h3>
+              <p>
+                Link each booking to the household credit card that paid for it (card numbers are never stored), compile
+                a printable offline Travel Packet before boarding, and switch smoothly between Aurora Field Light and
+                Dark modes synced across every device.
+              </p>
+              <ul class="feature-bullets">
+                <li><span class="bullet-dot"></span><span><strong>What is covered? sheet:</strong> maps bookings to Primary/Secondary CDW, trip-delay, baggage coverage, and clickable benefits hotlines.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Safe-by-default printing:</strong> passport and KTN numbers stay omitted unless you opt in to masked endings only.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Revocable private <code>.ics</code> feeds</strong> for Apple &amp; Google Calendar, plus <strong>synced Light &amp; Dark modes</strong> persisted to your account across devices.</span></li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="media-frame">
+                <div class="media-inner">
+                  <img
+                    src="./assets/demo-cards-packet.gif"
+                    class="walkthrough-zoomable"
+                    data-lightbox-key="cards"
+                    loading="lazy"
+                    alt="Walkthrough of Printable Travel Packet, Calendar Feeds, Aurora Field Light and Dark modes, and Cards Coming Soon"
+                    title="Click to view fullscreen"
+                  />
+                  <div class="media-footer">
+                    <span>Travel Packet → Calendar Feeds → Light &amp; Dark mode</span>
+                    <button type="button" class="btn-expand" data-lightbox-key="cards" aria-label="View Travel Packet and Dark Mode walkthrough fullscreen">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                      Fullscreen
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Forward-to-Import & Zero-Trust Architecture ──────────────────── -->
+    <section class="arch-band" id="security">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Forward-to-import &amp; zero-trust multi-tenancy</div>
+          <h2>Your own unguessable inbox. Your own encryption key.</h2>
+          <p class="section-lead">
+            No shared household forwarding inbox and no ad-hoc access checks. Every tenant gets an isolated
+            forwarding address, a dedicated data encryption key, and mechanically enforced database boundaries.
+          </p>
+        </div>
+
+        <div class="ingest-flow">
+          <div class="flow-step">
+            <span class="flow-tag">Step 01 · Dedicated address</span>
+            <h4>Unique per-household inbox</h4>
+            <p>
+              Server-generated addresses like <code>brisk-otter-swiftly-k7m4p@thetravelhq.app</code> eliminate
+              shared inboxes, handle squatting, and tenant existence oracles.
+            </p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-tag">Step 02 · Authenticated mail</span>
+            <h4>SPF/DMARC/DKIM + Allowlist</h4>
+            <p>
+              Every forwarded email must pass cryptographic mail authentication AND match your household’s
+              explicit sender allowlist — unknown mail never touches AI.
+            </p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-tag">Step 03 · Sealed at rest</span>
+            <h4>Encrypted R2 + Auto-Purge</h4>
+            <p>
+              Raw messages are sealed with your household’s DEK before touching private R2 storage under
+              <code>tenants/{id}/</code> and purged automatically on schedule.
+            </p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-tag">Step 04 · Draft review</span>
+            <h4>Structured AI Extraction</h4>
+            <p>
+              Workers AI (or your own encrypted Anthropic key) stages bookings, flight times, and cancellation
+              cutoffs in your review queue before anything lands on a trip.
+            </p>
+          </div>
+        </div>
+
+        <div class="security-grid">
+          <div class="sec-card">
+            <h4>Per-Household DEKs + AAD Binding</h4>
+            <p>
+              Passports, KTNs, confirmation numbers, and BYO API keys are encrypted with AES-256-GCM using a
+              unique per-household wrapped key bound to table, row, and field via Additional Authenticated Data.
+            </p>
+          </div>
+          <div class="sec-card">
+            <h4>Invite-Only Google OIDC, Zero URL Secrets</h4>
+            <p>
+              Runs under <code>SIGNUP_MODE=invite_only</code> by default. Single-use invite links carry tokens strictly
+              in URL fragments (<code>#token</code>) so plaintext secrets never touch HTTP URLs or edge logs.
+            </p>
+          </div>
+          <div class="sec-card">
+            <h4>Mechanical Tenant Isolation Guards</h4>
+            <p>
+              Every query runs through a scoped repository layer backed by automated AST architecture tests that
+              forbid raw SQL and raw R2 bucket calls anywhere outside audited boundaries.
+            </p>
+          </div>
+          <div class="sec-card">
+            <h4>Audited Reveals &amp; Live Role Fences</h4>
+            <p>
+              Every document or confirmation reveal writes an append-only audit event — across both households on
+              shared trips — and all mutations re-verify live membership at commit time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Final CTA Card ────────────────────────────────────────────────── -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card led-textured">
+          <div class="cta-scrim">
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px;">Early access · Invite-only</div>
+              <h2>Ready to plan your next trip without the chaos?</h2>
+              <p>
+                Take the full multi-household simulator for a spin right in your browser, sign in to
+                <strong>app.thetravelhq.app</strong> with your invite link, or reach out at
+                <a href="mailto:hello@thetravelhq.app" style="color:inherit;text-decoration:underline;">hello@thetravelhq.app</a>.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-light" href="./demo.html">Try Interactive Demo</a>
+              <a class="btn btn-light-ghost" href="https://app.thetravelhq.app">Open Travel HQ →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>thetravelhq.app</strong> · Built on Cloudflare Workers, D1, R2 &amp; React.
+      </div>
+      <div class="footer-links">
+        <a href="./pricing.html">Pricing</a>
+        <a href="./demo.html">Interactive Simulator</a>
+        <a href="https://app.thetravelhq.app">Sign in</a>
+        <a href="mailto:hello@thetravelhq.app">hello@thetravelhq.app</a>
+        <a href="https://github.com/BadgerOps/travel-hq" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Fullscreen Walkthrough Lightbox ──────────────────────────────── -->
+  <div id="walkthrough-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <div class="lightbox-meta">
+          <span class="lightbox-index" id="lightbox-index">1 / 4</span>
+          <strong id="lightbox-title">Today &amp; Households</strong>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous walkthrough">← Prev</button>
+          <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next walkthrough">Next →</button>
+          <button type="button" class="lightbox-btn lightbox-btn--close" data-lightbox-close aria-label="Close fullscreen walkthrough">✕ Close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const PREVIEW_ORDER = ["private-shared", "decisions", "radar", "cards"];
+    const PREVIEWS = {
+      "private-shared": {
+        title: "Today & Households",
+        src: "./assets/demo-private-shared.gif",
+        url: "app.thetravelhq.app/",
+        caption: "Start on <strong>Today</strong> with Free-Cancellation Radar and your active itinerary, switch households in one click, and dive straight into shared or private bookings.",
+      },
+      decisions: {
+        title: "Pre-Booking Decision Board",
+        src: "./assets/demo-decisions-cards.gif",
+        url: "app.thetravelhq.app/trips/maui-reunion#decisions",
+        caption: "Compare candidate lodging side by side with <strong>Top pick / Yes / Pass</strong> votes, notes, and one-click winner promotion straight to the itinerary.",
+      },
+      radar: {
+        title: "Trip Check Linter & Structured Bookings",
+        src: "./assets/demo-radar-linter.gif",
+        url: "app.thetravelhq.app/trips/maui-reunion",
+        caption: "Catch lodging gaps and expiring passports automatically with <strong>Trip Check</strong>, and add structured bookings with explicit refundability rules.",
+      },
+      cards: {
+        title: "Travel Packet, Calendar Feeds & Light / Dark Mode",
+        src: "./assets/demo-cards-packet.gif",
+        url: "app.thetravelhq.app/settings",
+        caption: "Print an offline <strong>Travel Packet</strong>, subscribe to private <code>.ics</code> calendar feeds, toggle synced <strong>Light &amp; Dark modes</strong>, and preview the upcoming Cards &amp; Points Optimizer.",
+      },
+    };
+
+    let currentHeroKey = "private-shared";
+    const img = document.getElementById("hero-stage-img");
+    const urlEl = document.getElementById("hero-url");
+    const capEl = document.getElementById("hero-stage-caption");
+
+    document.querySelectorAll("[data-preview]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preview;
+        const p = PREVIEWS[key];
+        if (!p) return;
+        currentHeroKey = key;
+        document.querySelectorAll("[data-preview]").forEach((b) => {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        img.src = p.src;
+        img.alt = p.title;
+        urlEl.textContent = p.url;
+        capEl.innerHTML = p.caption;
+      });
+    });
+
+    // ── Fullscreen Walkthrough Lightbox ──
+    const lightbox = document.getElementById("walkthrough-lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbTitle = document.getElementById("lightbox-title");
+    const lbIndex = document.getElementById("lightbox-index");
+    const lbCaption = document.getElementById("lightbox-caption");
+    let lbCurrentIdx = 0;
+    let lastFocused = null;
+
+    function renderLightbox(idx) {
+      lbCurrentIdx = (idx + PREVIEW_ORDER.length) % PREVIEW_ORDER.length;
+      const key = PREVIEW_ORDER[lbCurrentIdx];
+      const p = PREVIEWS[key];
+      lbImg.src = p.src;
+      lbImg.alt = p.title;
+      lbTitle.textContent = p.title;
+      lbIndex.textContent = (lbCurrentIdx + 1) + " / " + PREVIEW_ORDER.length;
+      lbCaption.innerHTML = p.caption;
+    }
+
+    function openLightbox(key) {
+      const idx = PREVIEW_ORDER.indexOf(key);
+      lastFocused = document.activeElement;
+      renderLightbox(idx >= 0 ? idx : 0);
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      lightbox.querySelector("[data-lightbox-close].lightbox-btn--close")?.focus();
+    }
+
+    function closeLightbox() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    }
+
+    document.getElementById("hero-fullscreen-btn")?.addEventListener("click", () => openLightbox(currentHeroKey));
+    img?.addEventListener("click", () => openLightbox(currentHeroKey));
+    document.querySelectorAll("[data-lightbox-key]").forEach((el) => {
+      el.addEventListener("click", () => openLightbox(el.dataset.lightboxKey));
+    });
+    document.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+      el.addEventListener("click", closeLightbox);
+    });
+    document.getElementById("lightbox-prev")?.addEventListener("click", () => renderLightbox(lbCurrentIdx - 1));
+    document.getElementById("lightbox-next")?.addEventListener("click", () => renderLightbox(lbCurrentIdx + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") renderLightbox(lbCurrentIdx - 1);
+      else if (e.key === "ArrowRight") renderLightbox(lbCurrentIdx + 1);
+    });
+
+    const toggleBtn = document.getElementById("theme-toggle");
+    function syncToggleLabel(mode) {
+      if (!toggleBtn) return;
+      const next = mode === "dark" ? "light" : "dark";
+      const label = "Switch to " + next + " mode";
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
+    }
+    syncToggleLabel(document.documentElement.dataset.theme || "light");
+
+    toggleBtn?.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      document.documentElement.style.colorScheme = next;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = next === "dark" ? "#08130e" : "#edf4f5";
+      try { localStorage.setItem("travelhq.www.theme", next); } catch (e) {}
+      syncToggleLabel(next);
+    });
+  </script>
+</body>
+</html>

@@ -14,8 +14,9 @@ Static marketing site and interactive product showcase for **[Travel HQ](https:/
 ## Local Preview & Deploy
 
 ```bash
-npx wrangler dev       # preview locally on http://localhost:8787
-npx wrangler deploy    # deploy to Cloudflare Workers Static Assets
+npm ci                 # install locked wrangler dependency
+npm run dev            # preview locally on http://localhost:8787
+npm run deploy         # deploy to Cloudflare Workers Static Assets
 ```
 
 ## Custom Domain (`thetravelhq.app`)

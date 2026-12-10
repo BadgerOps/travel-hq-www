@@ -1,6 +1,6 @@
 # Static marketing site for https://thetravelhq.app
 # Deployed to Cloudflare Workers Static Assets:
-#   npx wrangler deploy
+#   npm ci && npm run deploy
 name = "travel-hq-www"
 compatibility_date = "2025-06-01"
 

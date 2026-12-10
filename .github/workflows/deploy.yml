@@ -29,6 +29,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+          # No dependency cache in a job that holds deploy secrets: PR runs
+          # can write the cache, so restoring it here would let a PR plant
+          # code that runs with the Cloudflare token.
+          package-manager-cache: false
+
+      - run: npm ci
 
       - name: Deploy static assets to Cloudflare Workers
-        run: npx --yes wrangler@4 deploy
+        run: npx --no-install wrangler deploy

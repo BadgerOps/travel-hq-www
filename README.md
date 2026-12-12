@@ -1,6 +1,6 @@
 # Travel HQ — Marketing Site (`thetravelhq.app`)
 
-Static marketing site and interactive product showcase for **[Travel HQ](https://github.com/BadgerOps/travel-hq)**, styled in the **Aurora Field** (`08/20`) LED-matrix palette and hosted on **Cloudflare Workers Static Assets** (`travel-hq-www`).
+Static marketing site and interactive product showcase for **[Travel HQ](https://github.com/TravelHQ/travel-hq)**, styled in the **Aurora Field** (`08/20`) LED-matrix palette and hosted on **Cloudflare Workers Static Assets** (`travel-hq-www`).
 
 ## Structure
 
